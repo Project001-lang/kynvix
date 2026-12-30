@@ -1280,6 +1280,106 @@ html[data-theme="dark"] .tear-perf{border-color:rgba(169,155,255,.5)}
 .theme-btn .sun,html[data-theme="dark"] .theme-btn .moon{display:none}
 html[data-theme="dark"] .theme-btn .sun{display:block}
 @media (max-width:370px){.theme-btn{width:40px;height:40px}.header-actions{gap:5px}.header-inner{gap:6px;padding-inline:12px}}
+
+.plans{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1180px){.plans{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px;margin-inline:auto;row-gap:28px}}
+@media (max-width:640px){.plans{grid-template-columns:minmax(0,1fr);max-width:480px}}
+.cur-pick{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-weight:800;font-size:15px;color:var(--ink)}
+.cur-pick select{font:inherit;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink)}
+.kx-price{margin:18px 0 14px}
+.kx-old{display:block;min-height:26px;font-size:18px;font-weight:700;color:var(--ink-3);text-decoration-thickness:2px;text-decoration-color:var(--coral)}
+.kx-now{font-size:clamp(30px,2.8vw,38px);letter-spacing:-.04em;line-height:1.15;color:var(--ink);white-space:nowrap}
+.kx-tba{display:inline-block;font-size:24px;line-height:44px;color:var(--ink)}
+.kx-price .per{margin-inline-start:4px}
+.kx-price .bill-note{margin:4px 0 0}
+.plan-popular .kx-now{color:#fff}.plan-popular .kx-old{color:#C4BDEA}
+.money{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.kx-old .money{display:inline}
+.plan .plan-feats{margin-bottom:16px}
+.plans{align-items:start}
+.more{margin-bottom:20px}
+.more summary{cursor:pointer;font-weight:800;font-size:15px;color:var(--indigo);padding:8px 0;min-height:40px}
+.more .plan-feats{margin-top:8px;border-top:0;padding-top:0}
+.pricing-note a{text-decoration:underline;font-size:13px}
+
+.plan .bill-note:has(.money){font-size:17px;font-weight:800;color:var(--ink)}
+.plan.plan-popular .bill-note:has(.money){color:#fff}
+html .plans .plan.plan-company{color:#fff;border:3px solid transparent;background:radial-gradient(120% 70% at 50% 0%,#4A2A86 0%,#1D1240 55%,#0E0924 100%) padding-box,conic-gradient(from var(--co-a),#FFE9A8,#E29A1C,#8C6BFF,#FF8A70,#FFE9A8) border-box;box-shadow:0 0 0 6px rgba(255,203,77,.16),0 40px 90px -30px rgba(190,130,20,.7);animation:coSpin 6s linear infinite}
+@property --co-a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes coSpin{to{--co-a:360deg}}
+.plan-company .plan-name{color:#FFD36E;font-size:18px;text-align:center}
+.plan-company .plan-desc{color:#D9D0F5;text-align:center;min-height:0}
+.plan-company .kx-price{text-align:center}
+.plan-company .kx-old,.plan-company .per{color:#C9BEEB}
+.plan-company .kx-now{font-size:clamp(36px,3.2vw,44px);background:linear-gradient(100deg,#FFF6CF 20%,#FFC640 50%,#FFF6CF 80%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:coShine 3.500s linear infinite}
+.plan-company .kx-now .money{display:inline}
+.plan-company .per{display:block;margin:2px 0 0}
+@keyframes coShine{to{background-position:-200% 0}}
+.plan-company .plan-feats{border-top-color:rgba(255,211,110,.35)}
+.plan-company .plan-feats li{color:#EFEAFF}
+.plan-company .tick{background:linear-gradient(135deg,#FFE9A8,#E9A92F);color:#3A2400}
+.plan-company .more summary{color:#FFD36E}
+.co-badge{position:absolute;top:-16px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:7px 16px;border-radius:999px;background:linear-gradient(180deg,#FFE9A8,#F0AE2B);color:#3A2400;font-size:12.500px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.co-art{position:relative;height:84px;display:grid;place-items:center}
+.co-art .crown{width:104px;filter:drop-shadow(0 6px 16px rgba(255,190,50,.65));animation:coFloat 3.200s ease-in-out infinite alternate}
+@keyframes coFloat{from{transform:translateY(3px) rotate(-3deg)}to{transform:translateY(-5px) rotate(3deg)}}
+.co-art .sp{position:absolute;color:#FFE08A;width:16px;animation:twinkle 2.200s ease-in-out infinite alternate}
+.co-art .s1{left:12%;top:18%}.co-art .s2{right:10%;top:8%;width:22px;animation-delay:-.8s}.co-art .s3{right:22%;bottom:6%;width:11px;animation-delay:-1.500s}
+.btn-gold{min-height:58px;color:#2C1A00;background:linear-gradient(100deg,#FFE9A8,#FFC640 45%,#F0A11C);box-shadow:0 16px 34px -14px rgba(255,190,50,.9)}
+.btn-gold:hover{transform:translateY(-2px)}
+
+@media (min-width:761px){.pay-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.pay-card:last-child{grid-column:auto;display:block}.pay-card:last-child .pay-ico{margin-bottom:10px}}
+@media (max-width:420px){.pay-card{padding-inline:12px;min-width:0}.pay-card h3{font-size:15px;overflow-wrap:anywhere}}@media (max-width:370px){.pay-card{padding-inline:8px}.pay-card h3{font-size:13.5px;letter-spacing:-.02em}}</style>
+<style>
+/* ===== Auth dialog (signup / login / forgot / reset) — uses the page's own tokens ===== */
+.auth-card{text-align:left}
+.auth-card h2,.auth-card .eyebrow{margin-left:auto;margin-right:auto;text-align:center}
+.auth-eyebrow{display:flex;justify-content:center}
+.auth-card p.auth-lead{text-align:center}
+.auth-form{display:grid;gap:14px;margin-top:6px}
+.auth-field{display:grid;gap:6px}
+.auth-field label{font-size:14px;font-weight:800;color:var(--ink);letter-spacing:.01em}
+.auth-field input,.auth-field select{
+  width:100%;min-height:50px;padding:12px 15px;border-radius:14px;border:1.5px solid var(--line-strong);
+  background:var(--surface);color:var(--ink);font:inherit;font-size:16px;
+}
+.auth-field input:focus,.auth-field select:focus{outline:3px solid rgba(59,43,200,.35);outline-offset:1px;border-color:var(--indigo)}
+.auth-field input[aria-invalid="true"],.auth-field select[aria-invalid="true"]{border-color:var(--coral)}
+.auth-row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.auth-row2{grid-template-columns:1fr}}
+.auth-links{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin-top:16px;font-size:15px}
+.auth-links button{background:none;border:0;padding:4px 2px;font:inherit;font-weight:800;color:var(--indigo);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.auth-links button:hover{color:var(--coral-text,#DA4530)}
+.auth-alert{border-radius:14px;padding:13px 15px;margin:0 0 16px;font-size:15px;font-weight:600;line-height:1.5}
+.auth-alert.error{background:var(--coral-soft);color:var(--coral-text,#DA4530)}
+.auth-alert.ok{background:var(--mint-soft);color:var(--mint-ink)}
+.auth-alert[hidden]{display:none}
+.auth-field .field-error{display:none;font-size:13.5px;font-weight:700;color:var(--coral-text,#DA4530)}
+.auth-field.has-error .field-error{display:block}
+.auth-success-icon{width:64px;height:64px;margin:4px auto 14px;border-radius:50%;background:var(--mint-soft);color:var(--mint-ink);display:grid;place-items:center}
+.auth-success-icon svg{width:32px;height:32px}
+.auth-view[hidden]{display:none}
+.auth-submit[disabled]{opacity:.65;cursor:wait;transform:none}
+.auth-card form[aria-busy="true"]{opacity:.75}
+html[data-theme="dark"] .auth-field input,html[data-theme="dark"] .auth-field select{background:var(--surface);color:var(--ink);border-color:var(--line-strong)}
+</style>
+
+<style>
+.aff{padding:clamp(40px,7vw,80px) 0 0}
+.aff-panel{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,5vw,60px);align-items:center;padding:clamp(24px,5vw,56px);border-radius:32px;color:#fff;background:radial-gradient(120% 140% at 0% 0%,#4A2A86,#1D1240 55%,#0E0924);box-shadow:0 30px 70px -35px rgba(30,15,80,.8)}
+.aff-big{padding-right:.1em;font-size:clamp(84px,15vw,190px);font-weight:900;line-height:1;letter-spacing:-.06em;background:linear-gradient(160deg,#FFF6CF,#FFC640 55%,#D98E12);-webkit-background-clip:text;background-clip:text;color:transparent;animation:affFloat 3.5s ease-in-out infinite alternate}
+.aff-big small{font-size:.45em}
+@keyframes affFloat{from{transform:translateY(6px)}to{transform:translateY(-8px)}}
+.aff-tag{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(255,211,110,.16);color:#FFD36E;font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.aff h2{color:#fff;font-size:clamp(28px,4.4vw,46px);margin:14px 0 10px}
+.aff p{color:#D9D0F5;max-width:56ch}
+.aff-steps{list-style:none;padding:0;margin:20px 0 24px;display:flex;flex-wrap:wrap;gap:12px}
+.aff-steps li{display:flex;align-items:center;gap:10px;padding:10px 16px 10px 10px;border-radius:999px;background:rgba(255,255,255,.09);font-weight:700;font-size:15px}
+.aff-steps b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#FFD36E;color:#2C1A00;flex:none}
+.aff p.aff-note{margin-top:14px;font-size:13.5px;color:#B8B1E1}
+@media(max-width:760px){.aff-panel{grid-template-columns:1fr;text-align:center}.aff-steps{flex-direction:column;align-items:center}.aff p{margin-inline:auto}}
+@media(prefers-reduced-motion:reduce){.aff-big{padding-right:.1em;animation:none}}
 </style>
 </head>
 <body id="top">
@@ -1574,7 +1674,7 @@ html[data-theme="dark"] .theme-btn .sun{display:block}
                   <linearGradient id="wPhoneScreen" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0" stop-color="#FFFDF7"/><stop offset="1" stop-color="#F2EBDF"/>
                   </linearGradient>
-                  <linearGradient id="wMouth" x1="0" y1="0" x2="0" y2="1">
+                  <linearGradient id="wMouthG" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0" stop-color="#8C3449"/><stop offset="1" stop-color="#68233A"/>
                   </linearGradient>
                   <linearGradient id="wFadeG" x1="0" y1="0" x2="0" y2="1">
@@ -1660,7 +1760,7 @@ html[data-theme="dark"] .theme-btn .sun{display:block}
                     <path id="wBagR" d="M 321 217 Q 335 223 349 217" fill="none" stroke="#B56A5C" stroke-width="3" stroke-linecap="round" opacity="0"/>
 
                     <path d="M 300 204 C 297 219 292 228 297 233 C 301 237 307 236 310 232" fill="none" stroke="#D4895F" stroke-width="4" stroke-linecap="round"/>
-                    <path id="wMouth" d="M 280 256 Q 300 272 320 256 Q 300 276 280 256 Z" fill="url(#wMouth)"/>
+                    <path id="wMouth" d="M 280 256 Q 300 272 320 256 Q 300 276 280 256 Z" fill="url(#wMouthG)"/>
 
                     <g id="wStress" opacity="0" fill="none" stroke="#FF8E76" stroke-width="5" stroke-linecap="round">
                       <path d="M 196 124 Q 186 110 192 96"/>
@@ -2178,6 +2278,13 @@ html[data-theme="dark"] .theme-btn .sun{display:block}
           <p data-i18n="pay.apay.d"></p>
         </li>
         <li class="pay-card reveal">
+          <span class="pay-ico tint-indigo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.500A2.500 2.500 0 0 1 6.500 5H17v3"/><rect x="4" y="8" width="17" height="11" rx="2.500"/><path d="M16 13.500h1.500"/></svg>
+          </span>
+          <h3 data-i18n="pay.paypal"></h3>
+          <p data-i18n="pay.paypal.d"></p>
+        </li>
+        <li class="pay-card reveal">
           <span class="pay-ico tint-violet" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="M9.2 7.6h4.2a2.3 2.3 0 0 1 0 4.6H9.2zM9.2 12.2h4.7a2.4 2.4 0 0 1 0 4.8H9.2zM10.8 6v1.6M13.6 6v1.6M10.8 16.9v1.7M13.6 16.9v1.7"/></svg>
           </span>
@@ -2194,93 +2301,7 @@ html[data-theme="dark"] .theme-btn .sun{display:block}
 </section>
 
 <!-- ================= PRICING ================= -->
-<section class="pricing" id="pricing" aria-labelledby="pricingTitle">
-  <div class="container">
-    <div class="section-head center reveal">
-      <span class="eyebrow" data-i18n="pricing.eyebrow"></span>
-      <h2 id="pricingTitle" data-i18n="pricing.title"></h2>
-      <p class="lead" data-i18n="pricing.sub"></p>
-      <div class="billing-row">
-        <span class="sample-pill">
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.6l7.2 3.1v4.4c0 4-2.9 6.6-7.2 7.9-4.3-1.3-7.2-3.9-7.2-7.9V5.7L10 2.6z"/><path d="M10 7.4v3.2M10 13.2v.2"/></svg>
-          <span data-i18n="pricing.sampleChip"></span>
-        </span>
-        <div class="billing-toggle" id="billingToggle" role="group" aria-label="Billing period" data-i18n-aria="pricing.toggleAria">
-          <span class="bill-thumb" aria-hidden="true"></span>
-          <button type="button" class="is-active" data-billing="monthly" aria-pressed="true" data-i18n="pricing.monthly"></button>
-          <button type="button" data-billing="yearly" aria-pressed="false"><span data-i18n="pricing.yearly"></span><em class="save-tag" data-i18n="pricing.save"></em></button>
-        </div>
-      </div>
-    </div>
-
-    <div class="plans">
-      <article class="plan reveal">
-        <span class="plan-name" data-i18n="plan.starter.name"></span>
-        <p class="plan-desc" data-i18n="plan.starter.desc"></p>
-        <div class="plan-price">
-          <span class="price-amount" dir="ltr"><span class="cur">$</span><span class="val" data-price data-monthly="0" data-yearly="0">0</span></span>
-          <span class="per" data-i18n="pricing.perMonth"></span>
-          <span class="sample-tag" data-i18n="plan.sampleTag"></span>
-        </div>
-        <p class="bill-note" data-billnote data-bill-monthly="plan.starter.note" data-bill-yearly="plan.starter.note" data-i18n="plan.starter.note"></p>
-        <ul class="plan-feats">
-          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="plan.starter.f1"></span></li>
-          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="plan.starter.f2"></span></li>
-          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="plan.starter.f3"></span></li>
-          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="plan.starter.f4"></span></li>
-          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="plan.starter.f5"></span></li>
-        </ul>
-        <button class="btn btn-outline btn-block js-start" type="button" data-i18n="cta.start"></button>
-      </article>
-
-      <article class="plan plan-popular reveal">
-        <span class="popular-badge" data-i18n="plan.popular"></span>
-        <span class="plan-name" data-i18n="plan.growth.name"></span>
-        <p class="plan-desc" data-i18n="plan.growth.desc"></p>
-        <div class="plan-price">
-          <span class="price-amount" dir="ltr"><span class="cur">$</span><span class="val" data-price data-monthly="19" data-yearly="15">19</span></span>
-          <span class="per" data-i18n="pricing.perMonth"></span>
-          <span class="sample-tag" data-i18n="plan.sampleTag"></span>
-        </div>
-        <p class="bill-note" data-billnote data-bill-monthly="pricing.billedMonthly" data-bill-yearly="pricing.billedYearly" data-i18n="pricing.billedMonthly"></p>
-        <ul class="plan-feats">
-          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="plan.growth.f1"></span></li>
-          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="plan.growth.f2"></span></li>
-          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="plan.growth.f3"></span></li>
-          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="plan.growth.f4"></span></li>
-          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="plan.growth.f5"></span></li>
-          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="plan.growth.f6"></span></li>
-        </ul>
-        <button class="btn btn-primary btn-block js-start" type="button" data-i18n="cta.start"></button>
-      </article>
-
-      <article class="plan reveal">
-        <span class="plan-name" data-i18n="plan.scale.name"></span>
-        <p class="plan-desc" data-i18n="plan.scale.desc"></p>
-        <div class="plan-price">
-          <span class="price-amount" dir="ltr"><span class="cur">$</span><span class="val" data-price data-monthly="49" data-yearly="39">49</span></span>
-          <span class="per" data-i18n="pricing.perMonth"></span>
-          <span class="sample-tag" data-i18n="plan.sampleTag"></span>
-        </div>
-        <p class="bill-note" data-billnote data-bill-monthly="pricing.billedMonthly" data-bill-yearly="pricing.billedYearly" data-i18n="pricing.billedMonthly"></p>
-        <ul class="plan-feats">
-          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="plan.scale.f1"></span></li>
-          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="plan.scale.f2"></span></li>
-          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="plan.scale.f3"></span></li>
-          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="plan.scale.f4"></span></li>
-          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="plan.scale.f5"></span></li>
-          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="plan.scale.f6"></span></li>
-        </ul>
-        <button class="btn btn-outline btn-block js-start" type="button" data-i18n="cta.start"></button>
-      </article>
-    </div>
-
-    <p class="pricing-note reveal">
-      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9.2v4.4M10 6.4v.2"/></svg>
-      <span data-i18n="pricing.note"></span>
-    </p>
-  </div>
-</section>
+<section class="pricing" id="pricing" aria-labelledby="pricingTitle"><div class="container"><div class="section-head center reveal"><span class="eyebrow" data-i18n="pricing.eyebrow"></span><h2 id="pricingTitle" data-i18n="pricing.title"></h2><p class="lead" data-i18n="pricing.sub"></p><label class="cur-pick"><span data-i18n="kx.currency"></span><select id="curSelect"></select></label></div><div class="plans"><article class="plan reveal"><span class="plan-name" data-i18n="kx.trial.name"></span><p class="plan-desc" data-i18n="kx.trial.desc"></p><div class="kx-price"><span class="kx-old">&nbsp;</span><div><b class="kx-now"><span class="money" data-usd="0">$0</span></b></div><p class="bill-note"><span data-i18n="kx.days"></span></p></div><ul class="plan-feats"><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="f.trial.0"></span></li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="f.trial.1"></span></li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="f.trial.2"></span></li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="f.trial.3"></span></li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="f.trial.4"></span></li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="f.trial.5"></span></li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="f.trial.6"></span></li></ul><button class="btn btn-outline btn-block js-start" type="button" data-plan="trial" data-i18n="cta.start"></button></article><article class="plan reveal"><span class="plan-name" data-i18n="kx.small.name"></span><p class="plan-desc" data-i18n="kx.small.desc"></p><div class="kx-price"><s class="kx-old"><span class="money" data-usd="20">$20</span></s><div><b class="kx-now"><span class="money" data-usd="15">$15</span></b><span class="per" data-i18n="pricing.perMonth"></span></div><p class="bill-note"><span data-i18n="kx.or"></span> <span class="money" data-usd="5">$5</span> <span data-i18n="kx.week"></span></p></div><ul class="plan-feats"><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="f.small.0"></span></li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="f.small.1"></span></li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="f.small.2"></span></li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="f.small.3"></span></li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="f.small.4"></span></li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="f.small.5"></span></li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="f.small.6"></span></li></ul><button class="btn btn-outline btn-block js-start" type="button" data-plan="small" data-i18n="kx.choose"></button></article><article class="plan plan-popular reveal"><span class="popular-badge" data-i18n="plan.popular"></span><span class="plan-name" data-i18n="kx.business.name"></span><p class="plan-desc" data-i18n="kx.business.desc"></p><div class="kx-price"><s class="kx-old"><span class="money" data-usd="100">$100</span></s><div><b class="kx-now"><span class="money" data-usd="50">$50</span></b><span class="per" data-i18n="pricing.perMonth"></span></div><p class="bill-note">&nbsp;</p></div><ul class="plan-feats"><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="f.business.0"></span></li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="f.business.1"></span></li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="f.business.2"></span></li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="f.business.3"></span></li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="f.business.4"></span></li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="f.business.5"></span></li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="f.business.6"></span></li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="f.business.7"></span></li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="f.business.8"></span></li></ul><button class="btn btn-primary btn-block js-start" type="button" data-plan="business" data-i18n="kx.choose"></button></article><article class="plan plan-company reveal"><span class="co-badge" data-i18n="kx.best"></span><div class="co-art" aria-hidden="true"><span class="sp s1"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c1.100 7.200 4.700 10.900 12 12-7.300 1.100-10.900 4.800-12 12-1.100-7.200-4.700-10.900-12-12C7.300 10.900 10.900 7.200 12 0z"/></svg></span><span class="sp s2"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c1.100 7.200 4.700 10.900 12 12-7.300 1.100-10.900 4.800-12 12-1.100-7.200-4.700-10.900-12-12C7.300 10.900 10.900 7.200 12 0z"/></svg></span><span class="sp s3"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c1.100 7.200 4.700 10.900 12 12-7.300 1.100-10.900 4.800-12 12-1.100-7.200-4.700-10.900-12-12C7.300 10.900 10.900 7.200 12 0z"/></svg></span><svg class="crown" viewBox="0 0 96 64"><defs><linearGradient id="coG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF3C4"/><stop offset=".5" stop-color="#FFCB4D"/><stop offset="1" stop-color="#D98E12"/></linearGradient></defs><path d="M12 50L7 17l23 16L48 6l18 27 23-16-5 33z" fill="url(#coG)"/><rect x="12" y="54" width="72" height="8" rx="4" fill="url(#coG)"/><circle cx="48" cy="39" r="5" fill="#6A3BEA"/><circle cx="7" cy="15" r="5" fill="url(#coG)"/><circle cx="48" cy="6" r="5" fill="url(#coG)"/><circle cx="89" cy="15" r="5" fill="url(#coG)"/></svg></div><span class="plan-name" data-i18n="kx.company.name"></span><p class="plan-desc" data-i18n="kx.company.desc"></p><div class="kx-price"><s class="kx-old"><span class="money" data-usd="200">$200</span></s><div><b class="kx-now"><span class="money" data-usd="100">$100</span></b><span class="per" data-i18n="pricing.perMonth"></span></div><p class="bill-note">&nbsp;</p></div><ul class="plan-feats"><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="f.company.0"></span></li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="f.company.1"></span></li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="f.company.2"></span></li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="f.company.3"></span></li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="f.company.4"></span></li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="f.company.5"></span></li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="f.company.6"></span></li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="f.company.7"></span></li></ul><details class="more"><summary><span data-i18n="kx.all"></span> (+13)</summary><ul class="plan-feats"><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="f.company.8"></span></li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="f.company.9"></span></li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="f.company.10"></span></li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="f.company.11"></span></li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="f.company.12"></span></li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="f.company.13"></span></li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="f.company.14"></span></li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="f.company.15"></span></li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="f.company.16"></span></li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="f.company.17"></span></li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="f.company.18"></span></li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="f.company.19"></span></li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><span data-i18n="f.company.20"></span></li></ul></details><button class="btn btn-gold btn-block js-start" type="button" data-plan="company" data-i18n="kx.choose"></button></article></div><p class="pricing-note reveal"><span><span data-i18n="kx.note"></span> <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a></span></p></div></section>
 
 <!-- ================= FAQ ================= -->
 <section class="faq" id="faq" aria-labelledby="faqTitle">
@@ -2320,6 +2341,17 @@ html[data-theme="dark"] .theme-btn .sun{display:block}
 </section>
 
 <!-- ================= FINAL CTA ================= -->
+<section class="aff" id="affiliate" aria-labelledby="affTitle"><div class="container"><div class="aff-panel reveal">
+  <div class="aff-big" aria-hidden="true">20<small>%</small></div>
+  <div>
+    <span class="aff-tag" data-i18n="aff.eyebrow"></span>
+    <h2 id="affTitle" data-i18n="aff.title"></h2>
+    <p data-i18n="aff.sub"></p>
+    <ol class="aff-steps"><li><b>1</b><span data-i18n="aff.s1"></span></li><li><b>2</b><span data-i18n="aff.s2"></span></li><li><b>3</b><span data-i18n="aff.s3"></span></li></ol>
+    <button type="button" class="btn btn-gold js-start" data-plan="trial" data-i18n="aff.cta"></button>
+    <p class="aff-note" data-i18n="aff.note"></p>
+  </div>
+</div></div></section>
 <section class="final" id="start" aria-labelledby="finalTitle">
   <div class="container">
     <div class="final-panel reveal">
@@ -2406,6 +2438,131 @@ html[data-theme="dark"] .theme-btn .sun{display:block}
       <button class="btn btn-outline btn-block" type="button" id="modalDemoBtn" data-i18n="modal.seeDemo"></button>
     </div>
   </div>
+</dialog>
+
+<!-- ================= AUTH (signup / login / forgot / reset) ================= -->
+<dialog class="modal" id="authModal" aria-labelledby="authTitle" aria-describedby="authHint">
+  <div class="modal-card auth-card">
+    <button class="modal-x" type="button" id="authClose" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button>
+
+    <div class="auth-eyebrow"><span class="eyebrow" data-auth-i18n="auth.eyebrow">Welcome</span></div>
+    <h2 id="authTitle">Create your account</h2>
+    <p class="auth-lead" id="authHint">Start free — no card required.</p>
+
+    <div class="auth-alert error" id="authError" role="alert" hidden></div>
+    <div class="auth-alert ok" id="authNotice" role="status" hidden></div>
+
+    <!-- SIGN UP -->
+    <section class="auth-view" id="authViewSignup">
+      <form class="auth-form" id="signupForm" novalidate>
+        <div class="auth-field">
+          <label for="suName" data-auth-i18n="auth.name">Full name</label>
+          <input id="suName" name="fullName" type="text" autocomplete="name" required>
+          <span class="field-error" data-for="fullName"></span>
+        </div>
+        <div class="auth-field">
+          <label for="suEmail" data-auth-i18n="auth.email">Email address</label>
+          <input id="suEmail" name="email" type="email" autocomplete="email" required>
+          <span class="field-error" data-for="email"></span>
+        </div>
+        <div class="auth-field">
+          <label for="suPassword" data-auth-i18n="auth.password">Password</label>
+          <input id="suPassword" name="password" type="password" autocomplete="new-password" minlength="8" required>
+          <span class="field-error" data-for="password"></span>
+        </div>
+        <div class="auth-row2">
+          <div class="auth-field">
+            <label for="suCountry" data-auth-i18n="auth.country">Country</label>
+            <select id="suCountry" name="country" required></select>
+            <span class="field-error" data-for="country"></span>
+          </div>
+          <div class="auth-field">
+            <label for="suPlan" data-auth-i18n="auth.plan">Plan</label>
+            <select id="suPlan" name="plan">
+              <option value="trial" data-auth-i18n="plan.trial">Free trial</option>
+              <option value="small" data-auth-i18n="plan.small">Entrepreneur — $15/mo</option>
+              <option value="business" data-auth-i18n="plan.business">Business — $50/mo</option>
+              <option value="company" data-auth-i18n="plan.company">Company — $100/mo</option>
+            </select>
+            <span class="field-error" data-for="plan"></span>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-block auth-submit" type="submit" data-auth-submit data-auth-i18n="auth.signupSubmit">Create account</button>
+      </form>
+      <div class="auth-links">
+        <span data-auth-i18n="auth.haveAccount">Already have an account?</span>
+        <button type="button" data-auth-go="login" data-auth-i18n="auth.goLogin">Log in</button>
+      </div>
+    </section>
+
+    <!-- LOG IN -->
+    <section class="auth-view" id="authViewLogin" hidden>
+      <form class="auth-form" id="loginForm" novalidate>
+        <div class="auth-field">
+          <label for="liEmail" data-auth-i18n="auth.email">Email address</label>
+          <input id="liEmail" name="email" type="email" autocomplete="email" required>
+          <span class="field-error" data-for="email"></span>
+        </div>
+        <div class="auth-field">
+          <label for="liPassword" data-auth-i18n="auth.password">Password</label>
+          <input id="liPassword" name="password" type="password" autocomplete="current-password" required>
+          <span class="field-error" data-for="password"></span>
+        </div>
+        <button class="btn btn-primary btn-block auth-submit" type="submit" data-auth-submit data-auth-i18n="auth.loginSubmit">Log in</button>
+      </form>
+      <div class="auth-links">
+        <button type="button" data-auth-go="forgot" data-auth-i18n="auth.forgotLink">Forgot password?</button>
+        <span data-auth-i18n="auth.noAccount">New to Kynvix?</span>
+        <button type="button" data-auth-go="signup" data-auth-i18n="auth.goSignup">Start free</button>
+      </div>
+    </section>
+
+    <!-- FORGOT PASSWORD -->
+    <section class="auth-view" id="authViewForgot" hidden>
+      <form class="auth-form" id="forgotForm" novalidate>
+        <div class="auth-field">
+          <label for="fpEmail" data-auth-i18n="auth.email">Email address</label>
+          <input id="fpEmail" name="email" type="email" autocomplete="email" required>
+          <span class="field-error" data-for="email"></span>
+        </div>
+        <button class="btn btn-primary btn-block auth-submit" type="submit" data-auth-submit data-auth-i18n="auth.forgotSubmit">Send reset link</button>
+      </form>
+      <div class="auth-links">
+        <button type="button" data-auth-go="login" data-auth-i18n="auth.backLogin">Back to log in</button>
+      </div>
+    </section>
+
+    <!-- RESET PASSWORD -->
+    <section class="auth-view" id="authViewReset" hidden>
+      <form class="auth-form" id="resetForm" novalidate>
+        <div class="auth-field">
+          <label for="rsPassword" data-auth-i18n="auth.newPassword">New password</label>
+          <input id="rsPassword" name="password" type="password" autocomplete="new-password" minlength="8" required>
+          <span class="field-error" data-for="password"></span>
+        </div>
+        <div class="auth-field">
+          <label for="rsConfirm" data-auth-i18n="auth.confirmPassword">Confirm new password</label>
+          <input id="rsConfirm" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" required>
+          <span class="field-error" data-for="confirmPassword"></span>
+        </div>
+        <button class="btn btn-primary btn-block auth-submit" type="submit" data-auth-submit data-auth-i18n="auth.resetSubmit">Set new password</button>
+      </form>
+      <div class="auth-links">
+        <button type="button" data-auth-go="login" data-auth-i18n="auth.backLogin">Back to log in</button>
+      </div>
+    </section>
+
+    <!-- SUCCESS -->
+    <section class="auth-view" id="authViewSuccess" hidden>
+      <div class="auth-success-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></div>
+      <p id="authSuccessBody" style="text-align:center;margin-bottom:20px">You are logged in.</p>
+      <div class="modal-actions">
+        <a class="btn btn-outline btn-block" id="authAdminLink" href="/admin" hidden>Open admin page</a>
+        <button class="btn btn-primary btn-block" type="button" id="authContinue" data-auth-i18n="auth.continue">Continue</button>
+      </div>
+    </section>
+  </div>
+</dialog>
 </dialog>
 
 <script>
@@ -2888,6 +3045,33 @@ T.fr['tear.hint']='Faites défiler pour déchirer';
 
 T.en['theme.dark']='Dark mode';
 T.fr['theme.dark']='Mode sombre';
+
+Object.assign(T.en,{"kx.trial.name": "Free trial", "kx.trial.desc": "Try it first", "kx.small.name": "Entrepreneur", "kx.small.desc": "For one-person and small shops", "kx.business.name": "Business", "kx.business.desc": "For growing businesses", "kx.company.name": "Company", "kx.company.desc": "For teams and branches", "kx.limited": "Limited features (list coming)", "kx.choose": "Get started", "kx.or": "or", "kx.week": "a week", "kx.tba": "Price coming soon", "kx.currency": "Currency", "kx.note": "Prices in other currencies are approximate.", "kx.days": "Free for 2 days", "kx.all": "See all features"});
+Object.assign(T.fr,{"kx.trial.name": "Essai gratuit", "kx.trial.desc": "Essayez d’abord", "kx.small.name": "Entrepreneur", "kx.small.desc": "Pour les petites boutiques", "kx.business.name": "Entreprise", "kx.business.desc": "Pour les activités en croissance", "kx.company.name": "Société", "kx.company.desc": "Pour les équipes et les agences", "kx.limited": "Fonctions limitées (liste à venir)", "kx.choose": "Choisir", "kx.or": "ou", "kx.week": "par semaine", "kx.tba": "Prix à venir", "kx.currency": "Devise", "kx.note": "Les prix dans d’autres devises sont approximatifs.", "kx.days": "Gratuit pendant 2 jours", "kx.all": "Voir toutes les fonctions"});
+Object.assign(T.en,{"f.trial.0": "Up to 10 customers", "f.trial.1": "AI business assistant", "f.trial.2": "Up to 10 product uploads", "f.trial.3": "1 WhatsApp number", "f.trial.4": "Payment tracking", "f.trial.5": "Delivery tracking", "f.trial.6": "No payment details needed to start", "f.small.0": "Up to 50 products", "f.small.1": "200 customers", "f.small.2": "1 WhatsApp number", "f.small.3": "Customer records", "f.small.4": "Payment tracking", "f.small.5": "50 follow-up reminders a month", "f.small.6": "AI business assistant", "f.business.0": "Up to 500 products", "f.business.1": "2,000 customers", "f.business.2": "2 WhatsApp numbers", "f.business.3": "Advanced analytics", "f.business.4": "Automated follow-up reminders", "f.business.5": "Customer purchase history", "f.business.6": "Sales and expense reports", "f.business.7": "Export reports to CSV/PDF", "f.business.8": "AI business assistant", "f.company.0": "Unlimited customers", "f.company.1": "Up to 5 WhatsApp numbers", "f.company.2": "Advanced business analytics", "f.company.3": "AI business assistant", "f.company.4": "AI order extraction from connected WhatsApp chats", "f.company.5": "Automated customer follow-ups", "f.company.6": "Abandoned enquiry recovery", "f.company.7": "Customer segmentation", "f.company.8": "Customer loyalty and rewards", "f.company.9": "Advanced inventory management", "f.company.10": "Bulk product upload", "f.company.11": "Multiple warehouses", "f.company.12": "Staff activity monitoring", "f.company.13": "Staff permissions and roles", "f.company.14": "Profit and loss reports", "f.company.15": "Custom branded invoices", "f.company.16": "Custom business reports", "f.company.17": "Priority support", "f.company.18": "Data backup and export", "f.company.19": "API access and integrations", "f.company.20": "Free ads for every 3-month subscription streak", "pricing.sub": "Every plan includes an AI business assistant."});
+Object.assign(T.fr,{"f.trial.0": "Jusqu’à 10 clients", "f.trial.1": "Assistant commercial IA", "f.trial.2": "Jusqu’à 10 produits ajoutés", "f.trial.3": "1 numéro WhatsApp", "f.trial.4": "Suivi des paiements", "f.trial.5": "Suivi des livraisons", "f.trial.6": "Aucune information de paiement requise", "f.small.0": "Jusqu’à 50 produits", "f.small.1": "200 clients", "f.small.2": "1 numéro WhatsApp", "f.small.3": "Fiches clients", "f.small.4": "Suivi des paiements", "f.small.5": "50 rappels de relance par mois", "f.small.6": "Assistant commercial IA", "f.business.0": "Jusqu’à 500 produits", "f.business.1": "2 000 clients", "f.business.2": "2 numéros WhatsApp", "f.business.3": "Statistiques avancées", "f.business.4": "Rappels de relance automatiques", "f.business.5": "Historique d’achat des clients", "f.business.6": "Rapports des ventes et dépenses", "f.business.7": "Export des rapports en CSV/PDF", "f.business.8": "Assistant commercial IA", "f.company.0": "Clients illimités", "f.company.1": "Jusqu’à 5 numéros WhatsApp", "f.company.2": "Analyses commerciales avancées", "f.company.3": "Assistant commercial IA", "f.company.4": "Extraction des commandes par IA depuis les discussions WhatsApp connectées", "f.company.5": "Relances clients automatiques", "f.company.6": "Récupération des demandes abandonnées", "f.company.7": "Segmentation des clients", "f.company.8": "Fidélité et récompenses", "f.company.9": "Gestion avancée des stocks", "f.company.10": "Ajout de produits en masse", "f.company.11": "Plusieurs entrepôts", "f.company.12": "Suivi de l’activité du personnel", "f.company.13": "Rôles et autorisations du personnel", "f.company.14": "Comptes de résultat", "f.company.15": "Factures à votre marque", "f.company.16": "Rapports sur mesure", "f.company.17": "Assistance prioritaire", "f.company.18": "Sauvegarde et export des données", "f.company.19": "Accès API et intégrations", "f.company.20": "Publicités offertes pour chaque série de 3 mois d’abonnement", "pricing.sub": "Chaque formule inclut un assistant commercial IA."});
+
+T.en['kx.best']="Most powerful";
+T.fr['kx.best']="La plus complète";
+
+T.en['aff.eyebrow']="Affiliate program · Coming soon";
+T.en['aff.title']="Want to earn by referring?";
+T.en['aff.sub']="Tell other business owners about Kynvix. When someone you bring pays for a plan, you get 20% of what they pay.";
+T.en['aff.s1']="Share your link";
+T.en['aff.s2']="They join and pay for a plan";
+T.en['aff.s3']="You earn 20%";
+T.en['aff.cta']="Start free";
+T.en['aff.note']="Referral links are not open yet. Full terms will be shared at launch.";
+T.fr['aff.eyebrow']="Programme d’affiliation · Bientôt";
+T.fr['aff.title']="Envie de gagner en parrainant ?";
+T.fr['aff.sub']="Parlez de Kynvix à d’autres commerçants. Quand une personne venue grâce à vous paie une offre, vous recevez 20 % du montant payé.";
+T.fr['aff.s1']="Partagez votre lien";
+T.fr['aff.s2']="La personne s’inscrit et paie une offre";
+T.fr['aff.s3']="Vous gagnez 20 %";
+T.fr['aff.cta']="Commencer gratuitement";
+T.fr['aff.note']="Les liens de parrainage ne sont pas encore disponibles. Les conditions complètes seront communiquées au lancement.";
+T.en['pay.paypal']="PayPal";T.en['pay.paypal.d']="Pay from a PayPal balance or linked card.";
+T.fr['pay.paypal']="PayPal";T.fr['pay.paypal.d']="Payez avec votre solde PayPal ou une carte liée.";
 
 (function(){
 /* =====================================================================
@@ -4256,6 +4440,468 @@ else init();
   });
   sync();
 })();
+
+(function(){
+  const CC={US:'USD',EC:'USD',SV:'USD',PA:'USD',PR:'USD',ZW:'USD',TL:'USD',AT:'EUR',BE:'EUR',HR:'EUR',CY:'EUR',EE:'EUR',FI:'EUR',FR:'EUR',DE:'EUR',GR:'EUR',IE:'EUR',IT:'EUR',LV:'EUR',LT:'EUR',LU:'EUR',MT:'EUR',NL:'EUR',PT:'EUR',SK:'EUR',SI:'EUR',ES:'EUR',AD:'EUR',MC:'EUR',ME:'EUR',XK:'EUR',GB:'GBP',NG:'NGN',GH:'GHS',KE:'KES',ZA:'ZAR',EG:'EGP',MA:'MAD',TZ:'TZS',UG:'UGX',RW:'RWF',ET:'ETB',CM:'XAF',GA:'XAF',TD:'XAF',CF:'XAF',CG:'XAF',GQ:'XAF',SN:'XOF',CI:'XOF',BJ:'XOF',TG:'XOF',ML:'XOF',BF:'XOF',NE:'XOF',GW:'XOF',ZM:'ZMW',MW:'MWK',MZ:'MZN',AO:'AOA',BW:'BWP',NA:'NAD',MU:'MUR',SC:'SCR',GM:'GMD',SL:'SLE',LR:'LRD',GN:'GNF',CV:'CVE',CD:'CDF',SD:'SDG',SS:'SSP',SO:'SOS',DJ:'DJF',ER:'ERN',BI:'BIF',MG:'MGA',LS:'LSL',SZ:'SZL',DZ:'DZD',TN:'TND',LY:'LYD',MR:'MRU',CH:'CHF',LI:'CHF',SE:'SEK',NO:'NOK',DK:'DKK',IS:'ISK',PL:'PLN',CZ:'CZK',HU:'HUF',RO:'RON',BG:'BGN',RS:'RSD',AL:'ALL',MK:'MKD',BA:'BAM',MD:'MDL',UA:'UAH',BY:'BYN',RU:'RUB',TR:'TRY',GE:'GEL',AM:'AMD',AZ:'AZN',CA:'CAD',MX:'MXN',BR:'BRL',AR:'ARS',CO:'COP',CL:'CLP',PE:'PEN',UY:'UYU',PY:'PYG',BO:'BOB',VE:'VES',GT:'GTQ',HN:'HNL',NI:'NIO',CR:'CRC',DO:'DOP',JM:'JMD',TT:'TTD',BB:'BBD',BS:'BSD',BZ:'BZD',GY:'GYD',SR:'SRD',HT:'HTG',CU:'CUP',AG:'XCD',DM:'XCD',GD:'XCD',KN:'XCD',LC:'XCD',VC:'XCD',CN:'CNY',JP:'JPY',KR:'KRW',IN:'INR',PK:'PKR',BD:'BDT',LK:'LKR',NP:'NPR',AF:'AFN',IR:'IRR',IQ:'IQD',IL:'ILS',JO:'JOD',LB:'LBP',SY:'SYP',YE:'YER',SA:'SAR',AE:'AED',QA:'QAR',KW:'KWD',BH:'BHD',OM:'OMR',KZ:'KZT',UZ:'UZS',KG:'KGS',TJ:'TJS',TM:'TMT',MN:'MNT',ID:'IDR',MY:'MYR',PH:'PHP',SG:'SGD',TH:'THB',VN:'VND',MM:'MMK',KH:'KHR',LA:'LAK',BN:'BND',HK:'HKD',TW:'TWD',MO:'MOP',MV:'MVR',BT:'BTN',AU:'AUD',NZ:'NZD',FJ:'FJD',PG:'PGK',SB:'SBD',TO:'TOP',VU:'VUV',WS:'WST'};
+  const TZ={'Africa/Lagos':'NG','Africa/Accra':'GH','Africa/Nairobi':'KE','Africa/Johannesburg':'ZA','Africa/Cairo':'EG','Africa/Casablanca':'MA','Africa/Dar_es_Salaam':'TZ','Africa/Kampala':'UG','Africa/Douala':'CM','Africa/Dakar':'SN','Africa/Abidjan':'CI','Europe/London':'GB','Europe/Dublin':'IE','Europe/Paris':'FR','Europe/Madrid':'ES','Europe/Berlin':'DE','Europe/Rome':'IT','Europe/Amsterdam':'NL','Europe/Zurich':'CH','Europe/Stockholm':'SE','Europe/Warsaw':'PL','Europe/Istanbul':'TR','Asia/Kolkata':'IN','Asia/Calcutta':'IN','Asia/Karachi':'PK','Asia/Shanghai':'CN','Asia/Tokyo':'JP','Asia/Seoul':'KR','Asia/Jakarta':'ID','Asia/Kuala_Lumpur':'MY','Asia/Manila':'PH','Asia/Singapore':'SG','Asia/Bangkok':'TH','Asia/Hong_Kong':'HK','Asia/Dubai':'AE','Asia/Riyadh':'SA','Asia/Qatar':'QA','Asia/Jerusalem':'IL','America/Toronto':'CA','America/Vancouver':'CA','America/Sao_Paulo':'BR','America/Mexico_City':'MX','America/Argentina/Buenos_Aires':'AR','America/Buenos_Aires':'AR','America/Bogota':'CO','Australia/Sydney':'AU','Australia/Melbourne':'AU','Australia/Perth':'AU','Pacific/Auckland':'NZ'};
+  const sel=document.getElementById('curSelect');
+  const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}}, set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+  let rates={"USD": 1, "NGN": 1400, "GBP": 0.7814, "EUR": 0.9332, "CAD": 1.4345, "AUD": 1.5339, "NZD": 1.8548, "CHF": 0.8588, "SEK": 10.49, "NOK": 9.956, "DKK": 6.984, "ISK": 126.85, "PLN": 4.137, "CZK": 22.85, "HUF": 342.1, "RON": 4.996, "TRY": 51.64, "RUB": 81.94, "ILS": 3.318, "JPY": 161.99, "CNY": 6.681, "HKD": 7.839, "TWD": 33.02, "SGD": 1.299, "BND": 1.299, "MYR": 4.159, "IDR": 18441, "PHP": 64.08, "THB": 33.92, "KRW": 1334, "INR": 92.92, "PKR": 276.55, "LKR": 333.56, "NPR": 148.74, "KZT": 456.84, "SAR": 3.75, "AED": 3.6725, "QAR": 3.64, "KWD": 0.3125, "BHD": 0.376, "OMR": 0.3847, "MXN": 19.85, "BRL": 5.649, "ARS": 1627, "CLP": 1013.5, "COP": 3399, "TTD": 6.794, "ZAR": 17.72, "BWP": 14.46, "MUR": 47.44, "LYD": 6.542, "GHS": 12.1, "KES": 130, "EGP": 54.2, "MAD": 10.2, "TZS": 2680, "UGX": 4320, "XOF": 612.1, "XAF": 612.1}, country=null, picked=null;
+  try{country=TZ[Intl.DateTimeFormat().resolvedOptions().timeZone]||null}catch(e){}
+  try{const c=JSON.parse(get('kx.rates'));if(c&&Date.now()-c.t<864e5)Object.assign(rates,c.r)}catch(e){}
+  function part(c,lang,kind){return new Intl.NumberFormat(lang,{style:'currency',currency:c,currencyDisplay:kind}).formatToParts(0).find(p=>p.type==='currency').value}
+  function shown(c,lang){return c!=='USD'&&part(c,lang,'narrowSymbol').indexOf('$')>-1?'symbol':'narrowSymbol'}
+  function symbol(c,lang){const s=part(c,lang,shown(c,lang));return s===c?'':s}
+  function draw(){
+    const want=picked||CC[country]||'USD', cur=rates[want]?want:'USD', lang=document.documentElement.lang||'en';
+    const codes=Object.values(CC).filter((c,i,a)=>a.indexOf(c)===i&&rates[c]).sort();
+    sel.innerHTML=codes.map(c=>'<option value="'+c+'"'+(c===cur?' selected':'')+'>'+c+' '+symbol(c,lang)+'</option>').join('');
+    document.querySelectorAll('.money').forEach(el=>{
+      const usd=+el.dataset.usd; let v=usd*rates[cur];
+      if(v>=1000){const st=Math.pow(10,Math.floor(Math.log10(v))-2);v=Math.round(v/st)*st}
+      const d=(cur==='USD'||v>=100||v===0)?0:2;
+      el.textContent=new Intl.NumberFormat(lang,{style:'currency',currency:cur,currencyDisplay:shown(cur,lang),minimumFractionDigits:d,maximumFractionDigits:d}).format(v);
+    });
+  }
+  sel.addEventListener('change',()=>{picked=sel.value;draw()});
+  new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  draw();
+  const json=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()});
+  json('https://api.country.is/').then(d=>{if(d.country){country=d.country;draw()}}).catch(()=>{});
+  json('https://open.er-api.com/v6/latest/USD').then(d=>{if(d.result==='success'){Object.assign(rates,d.rates);set('kx.rates',JSON.stringify({t:Date.now(),r:rates}));draw()}}).catch(()=>{});
+})();
+
+(function(){
+  const root=document.getElementById('pricing'); if(!root)return;
+  function fit(){root.querySelectorAll('.kx-now').forEach(n=>{
+    n.style.fontSize=''; const m=n.querySelector('.money')||n, box=n.closest('.kx-price'); if(!box)return;
+    let s=parseFloat(getComputedStyle(n).fontSize);
+    const out=()=>{const r=box.getBoundingClientRect().right;return [m,...box.querySelectorAll(".per")].some(e=>e.getBoundingClientRect().right>r+.5)};
+    while(out()&&s>18){s-=1;n.style.fontSize=s+"px"}
+  })}
+  new MutationObserver(fit).observe(root,{subtree:true,childList:true,characterData:true});
+  addEventListener('resize',fit); document.fonts&&document.fonts.ready.then(fit); fit();
+})();
 </script>
+
+<script>
+/* =====================================================================
+   AUTH WIRING — connects the existing .js-start / .js-login buttons to
+   the Kynvix server (signup, login, logout, forgot/reset password).
+   The landing page design itself is unchanged; the "coming soon" modal
+   still handles the Messenger/Instagram/Telegram channel buttons.
+   ===================================================================== */
+(function () {
+  'use strict';
+  var dialog = document.getElementById('authModal');
+  if (!dialog) return;
+
+  var TEXT = {
+    en: {
+      'auth.eyebrow': 'Welcome', 'auth.name': 'Full name', 'auth.email': 'Email address',
+      'auth.password': 'Password', 'auth.newPassword': 'New password', 'auth.confirmPassword': 'Confirm new password',
+      'auth.country': 'Country', 'auth.plan': 'Plan', 'auth.chooseCountry': 'Choose your country…',
+      'auth.signupSubmit': 'Create account', 'auth.loginSubmit': 'Log in', 'auth.forgotSubmit': 'Send reset link', 'auth.resetSubmit': 'Set new password',
+      'auth.forgotLink': 'Forgot password?', 'auth.haveAccount': 'Already have an account?', 'auth.noAccount': 'New to Kynvix?',
+      'auth.goLogin': 'Log in', 'auth.goSignup': 'Start free', 'auth.backLogin': 'Back to log in', 'auth.continue': 'Continue',
+      'auth.loading': 'Please wait…', 'auth.logout': 'Log out', 'auth.loginWord': 'Log in', 'auth.openAdmin': 'Open admin page',
+      'signup.title': 'Create your account', 'signup.hint': 'Start free on the {plan} plan — no card required.',
+      'login.title': 'Welcome back', 'login.hint': 'Log in to your Kynvix account.',
+      'forgot.title': 'Forgot your password?', 'forgot.hint': 'Enter your account email and we will send you a reset link.',
+      'reset.title': 'Set a new password', 'reset.hint': 'Choose a new password for your account.',
+      'success.title': 'You\'re in!', 'success.signup': 'Account created for {email}. We sent a verification link to your email — please open it to verify your address.',
+      'success.signupPrinted': 'Account created for {email}. (Demo mode: SMTP is not set, so the verification link was printed in the server terminal — check there.)',
+      'success.login': 'Welcome back{comma} {name}. You are logged in.',
+      'success.forgot': 'If an account exists for that email, a password reset link is on its way.',
+      'success.reset': 'Your password has been reset. Please log in with your new password.',
+      'success.verified': 'Your email is verified — you can now log in.',
+      'error.verified': 'That verification link is invalid or has expired. Please log in, or sign up again.',
+      'error.network': 'Could not connect to the server. Make sure the server is running (npm start), then try again.',
+      'error.passwordsMatch': 'The two passwords do not match.',
+      'error.generic': 'Something went wrong. Please try again.',
+      'plan.trial': 'Free trial', 'plan.small': 'Entrepreneur — $15/mo', 'plan.business': 'Business — $50/mo', 'plan.company': 'Company — $100/mo'
+    },
+    fr: {
+      'auth.eyebrow': 'Bienvenue', 'auth.name': 'Nom complet', 'auth.email': 'Adresse e-mail',
+      'auth.password': 'Mot de passe', 'auth.newPassword': 'Nouveau mot de passe', 'auth.confirmPassword': 'Confirmez le nouveau mot de passe',
+      'auth.country': 'Pays', 'auth.plan': 'Formule', 'auth.chooseCountry': 'Choisissez votre pays…',
+      'auth.signupSubmit': 'Créer un compte', 'auth.loginSubmit': 'Se connecter', 'auth.forgotSubmit': 'Envoyer le lien', 'auth.resetSubmit': 'Définir le mot de passe',
+      'auth.forgotLink': 'Mot de passe oublié ?', 'auth.haveAccount': 'Vous avez déjà un compte ?', 'auth.noAccount': 'Nouveau sur Kynvix ?',
+      'auth.goLogin': 'Se connecter', 'auth.goSignup': 'Commencer gratuitement', 'auth.backLogin': 'Retour à la connexion', 'auth.continue': 'Continuer',
+      'auth.loading': 'Veuillez patienter…', 'auth.logout': 'Se déconnecter', 'auth.loginWord': 'Connexion', 'auth.openAdmin': 'Ouvrir l’administration',
+      'signup.title': 'Créez votre compte', 'signup.hint': 'Commencez gratuitement avec la formule {plan} — aucune carte requise.',
+      'login.title': 'Bon retour', 'login.hint': 'Connectez-vous à votre compte Kynvix.',
+      'forgot.title': 'Mot de passe oublié ?', 'forgot.hint': 'Saisissez l’e-mail du compte et nous vous enverrons un lien de réinitialisation.',
+      'reset.title': 'Nouveau mot de passe', 'reset.hint': 'Choisissez un nouveau mot de passe pour votre compte.',
+      'success.title': 'C’est fait !', 'success.signup': 'Compte créé pour {email}. Nous avons envoyé un lien de vérification à votre e-mail — ouvrez-le pour vérifier votre adresse.',
+      'success.signupPrinted': 'Compte créé pour {email}. (Mode démo : SMTP n’est pas configuré, le lien de vérification a été affiché dans le terminal du serveur.)',
+      'success.login': 'Bon retour{comma} {name}. Vous êtes connecté.',
+      'success.forgot': 'Si un compte existe pour cet e-mail, un lien de réinitialisation arrive.',
+      'success.reset': 'Votre mot de passe a été réinitialisé. Connectez-vous avec le nouveau mot de passe.',
+      'success.verified': 'Votre e-mail est vérifié — vous pouvez vous connecter.',
+      'error.verified': 'Ce lien de vérification est invalide ou expiré. Connectez-vous ou inscrivez-vous à nouveau.',
+      'error.network': 'Impossible de joindre le serveur. Vérifiez qu’il est démarré (npm start), puis réessayez.',
+      'error.passwordsMatch': 'Les deux mots de passe ne correspondent pas.',
+      'error.generic': 'Une erreur est survenue. Veuillez réessayer.',
+      'plan.trial': 'Essai gratuit', 'plan.small': 'Entrepreneur — 15 $/mois', 'plan.business': 'Business — 50 $/mois', 'plan.company': 'Company — 100 $/mois'
+    }
+  };
+
+  function lang() {
+    var l = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
+    return TEXT[l] ? l : 'en';
+  }
+  function t(key, vars) {
+    var s = (TEXT[lang()] && TEXT[lang()][key]) || TEXT.en[key] || key;
+    return s.replace(/\{(\w+)\}/g, function (m, k) {
+      if (vars && vars[k] !== undefined) return vars[k];
+      if (k === 'comma' && vars && vars.name) return ',';
+      return m;
+    });
+  }
+
+  var views = {
+    signup: document.getElementById('authViewSignup'),
+    login: document.getElementById('authViewLogin'),
+    forgot: document.getElementById('authViewForgot'),
+    reset: document.getElementById('authViewReset'),
+    success: document.getElementById('authViewSuccess'),
+  };
+  var titleEl = document.getElementById('authTitle');
+  var hintEl = document.getElementById('authHint');
+  var errorBox = document.getElementById('authError');
+  var noticeBox = document.getElementById('authNotice');
+  var signupForm = document.getElementById('signupForm');
+  var loginForm = document.getElementById('loginForm');
+  var forgotForm = document.getElementById('forgotForm');
+  var resetForm = document.getElementById('resetForm');
+  var countrySelect = document.getElementById('suCountry');
+  var planSelect = document.getElementById('suPlan');
+  var successBody = document.getElementById('authSuccessBody');
+  var adminLink = document.getElementById('authAdminLink');
+
+  var csrfToken = null;
+  var currentUser = null;
+  var currentView = 'signup';
+  var resetToken = null;
+  var lastFocus = null;
+
+  function applyAuthLanguage() {
+    document.querySelectorAll('[data-auth-i18n]').forEach(function (el) {
+      var key = el.getAttribute('data-auth-i18n');
+      if (el.tagName === 'OPTION') return; // handled with the selects
+      var btn = el.closest('[data-auth-submit]');
+      if (!btn || !btn.disabled) el.textContent = t(key);
+    });
+    fillCountries();
+    fillPlanLabels();
+    setView(currentView, true);
+    applyChrome();
+  }
+
+  function fillPlanLabels() {
+    Array.prototype.forEach.call(planSelect.options, function (opt) { opt.textContent = t('plan.' + opt.value); });
+  }
+
+  function currentRegion() {
+    var zones = {'Africa/Lagos':'NG','Africa/Accra':'GH','Africa/Nairobi':'KE','Africa/Johannesburg':'ZA','Africa/Cairo':'EG','Africa/Casablanca':'MA','Africa/Dar_es_Salaam':'TZ','Africa/Kampala':'UG','Africa/Douala':'CM','Africa/Dakar':'SN','Africa/Abidjan':'CI','Europe/London':'GB','Europe/Dublin':'IE','Europe/Paris':'FR','Europe/Madrid':'ES','Europe/Berlin':'DE','Europe/Rome':'IT','Europe/Amsterdam':'NL','Europe/Zurich':'CH','Europe/Stockholm':'SE','Europe/Warsaw':'PL','Europe/Istanbul':'TR','Asia/Kolkata':'IN','Asia/Calcutta':'IN','Asia/Karachi':'PK','Asia/Shanghai':'CN','Asia/Tokyo':'JP','Asia/Seoul':'KR','Asia/Jakarta':'ID','Asia/Kuala_Lumpur':'MY','Asia/Manila':'PH','Asia/Singapore':'SG','Asia/Bangkok':'TH','Asia/Hong_Kong':'HK','Asia/Dubai':'AE','Asia/Riyadh':'SA','Asia/Qatar':'QA','Asia/Jerusalem':'IL','America/Toronto':'CA','America/Vancouver':'CA','America/Sao_Paulo':'BR','America/Mexico_City':'MX','America/Argentina/Buenos_Aires':'AR','America/Buenos_Aires':'AR','America/Bogota':'CO','Australia/Sydney':'AU','Australia/Melbourne':'AU','Australia/Perth':'AU','Pacific/Auckland':'NZ','Europe/London':'GB','America/New_York':'US','America/Chicago':'US','America/Denver':'US','America/Los_Angeles':'US'};
+    var tz = (Intl.DateTimeFormat().resolvedOptions() || {}).timeZone || '';
+    if (zones[tz]) return zones[tz];
+    try { return new Intl.Locale(navigator.language).region || ''; } catch (e) { return ''; }
+  }
+
+  function fillCountries() {
+    var previous = countrySelect.value;
+    var codes = 'AD AE AF AG AL AM AO AR AT AU AZ BA BB BD BE BF BG BH BI BJ BN BO BR BS BT BW BY BZ CA CD CF CG CH CI CL CM CN CO CR CU CV CY CZ DE DJ DK DM DO DZ EC EE EG ER ES ET FI FJ FM FR GA GB GD GE GH GM GN GQ GR GT GW GY HK HN HR HT HU ID IE IL IN IQ IR IS IT JM JO JP KE KG KH KI KM KN KP KR KW KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MG MH MK ML MM MN MO MR MT MU MV MW MX MY MZ NA NE NG NI NL NO NP NR NZ OM PA PE PG PH PK PL PR PS PT PW PY QA RO RS RU RW SA SB SC SD SE SG SI SK SL SM SN SO SR SS ST SV SY SZ TD TG TH TJ TL TM TN TO TR TT TV TW TZ UA UG US UY UZ VA VC VE VN VU WS XK YE ZA ZM ZW'.split(' ');
+    var names = null;
+    try { names = new Intl.DisplayNames([lang()], { type: 'region' }); } catch (e) { names = null; }
+    countrySelect.innerHTML = '';
+    var placeholder = document.createElement('option');
+    placeholder.value = '';
+    placeholder.textContent = t('auth.chooseCountry');
+    countrySelect.appendChild(placeholder);
+    codes.forEach(function (code) {
+      if (!/^[A-Z]{2}$/.test(code)) return;
+      var opt = document.createElement('option');
+      opt.value = code;
+      var label = names ? names.of(code) : code;
+      opt.textContent = label && label !== code ? label + ' (' + code + ')' : code;
+      countrySelect.appendChild(opt);
+    });
+    Array.prototype.slice.call(countrySelect.options, 1).sort(function (x, y) { return x.textContent.localeCompare(y.textContent); }).forEach(function (o) { countrySelect.appendChild(o); });
+    var wanted = previous || currentRegion();
+    if (wanted && countrySelect.querySelector('option[value="' + wanted + '"]')) countrySelect.value = wanted;
+  }
+
+  function clearErrors(form) {
+    (form || document).querySelectorAll('.auth-field.has-error').forEach(function (f) { f.classList.remove('has-error'); });
+    (form || document).querySelectorAll('[aria-invalid="true"]').forEach(function (i) { i.removeAttribute('aria-invalid'); });
+    (form || document).querySelectorAll('.field-error').forEach(function (e) { e.textContent = ''; });
+  }
+  function hideBoxes() { errorBox.hidden = true; noticeBox.hidden = true; errorBox.textContent = ''; noticeBox.textContent = ''; }
+  function showError(message, fields, form) {
+    errorBox.textContent = message || t('error.generic');
+    errorBox.hidden = false;
+    if (fields) {
+      Object.keys(fields).forEach(function (name) {
+        var input = (form || document).querySelector('[name="' + name + '"]');
+        if (!input) return;
+        input.setAttribute('aria-invalid', 'true');
+        var wrapEl = input.closest('.auth-field');
+        if (wrapEl) {
+          wrapEl.classList.add('has-error');
+          var errEl = wrapEl.querySelector('.field-error');
+          if (errEl) errEl.textContent = fields[name];
+        }
+      });
+    }
+  }
+  function showNotice(message) { noticeBox.textContent = message; noticeBox.hidden = false; }
+
+  function setView(view, keep) {
+    currentView = view;
+    Object.keys(views).forEach(function (k) { views[k].hidden = k !== view; });
+    if (!keep) clearErrors();
+    if (view !== 'success') hideBoxes();
+    if (view === 'signup') {
+      titleEl.textContent = t('signup.title');
+      hintEl.textContent = t('signup.hint', { plan: t('plan.' + (planSelect.value || 'trial')) });
+    } else if (view === 'login') {
+      titleEl.textContent = t('login.title'); hintEl.textContent = t('login.hint');
+    } else if (view === 'forgot') {
+      titleEl.textContent = t('forgot.title'); hintEl.textContent = t('forgot.hint');
+    } else if (view === 'reset') {
+      titleEl.textContent = t('reset.title'); hintEl.textContent = t('reset.hint');
+    } else if (view === 'success') {
+      titleEl.textContent = t('success.title'); hintEl.textContent = '';
+    }
+  }
+
+  function openAuth(view, plan, trigger) {
+    lastFocus = trigger || document.activeElement;
+    if (plan && planSelect.querySelector('option[value="' + plan + '"]')) planSelect.value = plan;
+    setView(view || 'signup');
+    document.body.classList.add('modal-open');
+    if (typeof dialog.showModal === 'function') { if (!dialog.open) dialog.showModal(); }
+    else dialog.setAttribute('open', '');
+    var target = views[currentView] && views[currentView].querySelector('input,select');
+    if (target) setTimeout(function () { target.focus(); }, 30);
+  }
+  function closeAuth() {
+    if (typeof dialog.close === 'function' && dialog.open) dialog.close();
+    else { dialog.removeAttribute('open'); afterClose(); }
+  }
+  function afterClose() {
+    document.body.classList.remove('modal-open');
+    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+  }
+  dialog.addEventListener('close', afterClose);
+  dialog.addEventListener('click', function (e) {
+    if (e.target === dialog) closeAuth();
+    var go = e.target.closest ? e.target.closest('[data-auth-go]') : null;
+    if (go) setView(go.getAttribute('data-auth-go'));
+  });
+  document.getElementById('authClose').addEventListener('click', closeAuth);
+  document.getElementById('authContinue').addEventListener('click', closeAuth);
+  planSelect.addEventListener('change', function () { if (currentView === 'signup') setView('signup', true); });
+
+  function closeMobileMenu() {
+    document.body.classList.remove('menu-open');
+    var mm = document.getElementById('mobileMenu');
+    var mb = document.getElementById('menuBtn');
+    if (mm) mm.hidden = true;
+    if (mb) mb.setAttribute('aria-expanded', 'false');
+  }
+
+  function applyChrome() {
+    document.querySelectorAll('.js-login').forEach(function (btn) {
+      btn.textContent = currentUser ? t('auth.logout') : t('auth.loginWord');
+      btn.setAttribute('aria-label', currentUser ? t('auth.logout') : t('auth.loginWord'));
+    });
+  }
+
+  async function ensureCsrf(force) {
+    if (csrfToken && !force) return csrfToken;
+    var res = await fetch('/api/csrf', { credentials: 'same-origin' });
+    var data = await res.json().catch(function () { return {}; });
+    if (data.csrfToken) csrfToken = data.csrfToken;
+    return csrfToken;
+  }
+
+  async function postJson(path, body) {
+    var token = await ensureCsrf(false);
+    var res = await fetch(path, {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json', 'x-csrf-token': token || '' },
+      body: JSON.stringify(body || {}),
+    });
+    var data = await res.json().catch(function () { return {}; });
+    if (data.csrfToken) csrfToken = data.csrfToken;
+    return { res: res, data: data };
+  }
+
+  function setBusy(form, busy) {
+    var btn = form.querySelector('[data-auth-submit]');
+    form.setAttribute('aria-busy', busy ? 'true' : 'false');
+    if (!btn) return;
+    if (busy) {
+      btn.dataset.originalText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = t('auth.loading');
+    } else {
+      btn.disabled = false;
+      btn.textContent = btn.dataset.originalText || btn.textContent;
+    }
+  }
+
+  function formData(form) {
+    var out = {};
+    Array.prototype.forEach.call(form.elements, function (el) {
+      if (el.name) out[el.name] = el.value.trim();
+    });
+    return out;
+  }
+
+  function handleFailure(result, form) {
+    var data = result.data || {};
+    showError(data.error || t('error.generic'), data.fields, form);
+    if (data.fields) {
+      var first = form.querySelector('[aria-invalid="true"]');
+      if (first) first.focus();
+    }
+  }
+
+  function showSuccess(message, user) {
+    successBody.textContent = message;
+    adminLink.hidden = !(user && user.isAdmin);
+    adminLink.textContent = t('auth.openAdmin');
+    setView('success');
+  }
+
+  signupForm.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    clearErrors(signupForm); hideBoxes(); setBusy(signupForm, true);
+    try {
+      var body = formData(signupForm);
+      delete body.confirmPassword;
+      var result = await postJson('/api/auth/signup', body);
+      if (!result.res.ok) { handleFailure(result, signupForm); return; }
+      currentUser = result.data.user || null;
+      applyChrome();
+      var key = result.data.emailMode === 'printed' ? 'success.signupPrinted' : 'success.signup';
+      showSuccess(t(key, { email: body.email }), currentUser);
+    } catch (err) {
+      showError(t('error.network'));
+    } finally { setBusy(signupForm, false); }
+  });
+
+  loginForm.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    clearErrors(loginForm); hideBoxes(); setBusy(loginForm, true);
+    try {
+      var result = await postJson('/api/auth/login', formData(loginForm));
+      if (!result.res.ok) { handleFailure(result, loginForm); return; }
+      currentUser = result.data.user || null;
+      applyChrome();
+      if (currentUser && currentUser.emailVerified) { window.location.href = '/dashboard'; return; }
+      showSuccess(t('success.login', { name: currentUser ? currentUser.fullName.split(' ')[0] : '' }), currentUser);
+    } catch (err) {
+      showError(t('error.network'));
+    } finally { setBusy(loginForm, false); }
+  });
+
+  forgotForm.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    clearErrors(forgotForm); hideBoxes(); setBusy(forgotForm, true);
+    try {
+      var body = formData(forgotForm);
+      var result = await postJson('/api/auth/forgot-password', body);
+      if (!result.res.ok) { handleFailure(result, forgotForm); return; }
+      showNotice(t('success.forgot'));
+    } catch (err) {
+      showError(t('error.network'));
+    } finally { setBusy(forgotForm, false); }
+  });
+
+  resetForm.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    clearErrors(resetForm); hideBoxes(); setBusy(resetForm, true);
+    try {
+      var body = formData(resetForm);
+      if (body.password !== body.confirmPassword) {
+        showError(t('error.passwordsMatch'), { confirmPassword: t('error.passwordsMatch') }, resetForm);
+        return;
+      }
+      var result = await postJson('/api/auth/reset-password', { token: resetToken || '', password: body.password });
+      if (!result.res.ok) { handleFailure(result, resetForm); return; }
+      resetForm.reset();
+      setView('login');
+      showNotice(t('success.reset'));
+    } catch (err) {
+      showError(t('error.network'));
+    } finally { setBusy(resetForm, false); }
+  });
+
+  async function doLogout(trigger) {
+    try { await postJson('/api/auth/logout', {}); } catch (err) { /* ignore */ }
+    currentUser = null;
+    applyChrome();
+    if (trigger) { try { trigger.focus(); } catch (e) { /* ignore */ } }
+  }
+
+  /* Intercept the existing buttons before the coming-soon handler sees them.
+     Channel buttons (.js-channel) are left alone on purpose. */
+  document.addEventListener('click', function (e) {
+    var trigger = e.target && e.target.closest ? e.target.closest('.js-start, .js-login') : null;
+    if (!trigger) return;
+    e.preventDefault();
+    e.stopPropagation();
+    closeMobileMenu();
+    if (trigger.classList.contains('js-login')) {
+      if (currentUser) { doLogout(trigger); return; }
+      openAuth('login', null, trigger);
+    } else {
+      if (currentUser && currentUser.emailVerified) { window.location.href = '/dashboard'; return; }
+      openAuth('signup', trigger.getAttribute('data-plan') || 'trial', trigger);
+    }
+  }, true);
+
+  /* Language changes: re-apply auth strings + country names. */
+  new MutationObserver(function () { applyAuthLanguage(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+
+  async function init() {
+    applyAuthLanguage();
+    try {
+      await ensureCsrf(false);
+      var res = await fetch('/api/auth/me', { credentials: 'same-origin' });
+      var data = await res.json().catch(function () { return {}; });
+      if (res.ok && data.user) { currentUser = data.user; applyChrome(); }
+    } catch (err) { /* server not running (e.g. file://) — forms will show a clear error on submit */ }
+
+    var params = new URLSearchParams(window.location.search);
+    var token = params.get('token');
+    if (params.get('auth') === 'reset' && token) {
+      resetToken = token;
+      params.delete('token'); params.delete('auth');
+      var clean = window.location.pathname + (params.toString() ? '?' + params.toString() : '') + window.location.hash;
+      window.history.replaceState({}, '', clean);
+      openAuth('reset');
+    } else if (params.get('auth') === 'signup' || params.get('auth') === 'login' || params.get('auth') === 'forgot') {
+      openAuth(params.get('auth'));
+      if (params.get('verified') === '1') showNotice(t('success.verified'));
+      if (params.get('verified') === 'error') showError(t('error.verified'));
+    } else if (params.get('verified') === '1') {
+      openAuth('login'); showNotice(t('success.verified'));
+    } else if (params.get('verified') === 'error') {
+      openAuth('login'); showError(t('error.verified'));
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+
 </body>
 </html>
