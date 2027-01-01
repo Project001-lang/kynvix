@@ -4,13 +4,13 @@
   var TEXT = {
     en: { products: 'Products', customers: 'Customers', addProducts: 'Add product', addCustomers: 'Add customer', editProducts: 'Edit product', editCustomers: 'Edit customer',
       search: 'Search', used: '{n} of {max} used', unlimited: '{n} saved', emptyProducts: 'No products yet. Add your first one.', emptyCustomers: 'No customers yet. Add your first one.', noMatch: 'Nothing matches your search.',
-      name: 'Name', price: 'Price', description: 'Description (optional)', photo: 'Photo (optional)', phone: 'Phone (optional)', email: 'Email (optional)', notes: 'Notes (optional)',
+      name: 'Name', bargain: 'Let the AI bargain on this product', minPrice: 'Lowest price you will accept', bargainHelp: 'The AI starts at your price and comes down step by step. It never goes below this, and never tells the customer this number.', bargainTo: 'AI can bargain down to {min}', e_min: 'Enter a number lower than the price.', price: 'Price', description: 'Description (optional)', photo: 'Photo (optional)', phone: 'Phone (optional)', email: 'Email (optional)', notes: 'Notes (optional)',
       save: 'Save', saving: 'Saving…', cancel: 'Cancel', edit: 'Edit', del: 'Delete', confirm: 'Delete “{name}”? This cannot be undone.',
       e_name: 'Enter at least 2 characters.', e_price: 'Enter a price, for example 2500 or 19.99.', e_long: 'Please keep this under 500 characters.', e_phone: 'Enter a valid phone number.', e_email: 'Enter a valid email address.',
       limit_reached: 'You have reached your limit of {max}. Upgrade to add more.', trial_ended: 'Your free trial has ended. You can view your data, but not add or change it.', photo_type: 'Please choose a JPG, PNG or WebP photo.', photo_too_big: 'That photo is too large.', fail: 'Something went wrong. Check that the server is running and try again.', saved: 'Saved.', photoFail: 'The product was saved, but the photo was not.' },
     fr: { products: 'Produits', customers: 'Clients', addProducts: 'Ajouter un produit', addCustomers: 'Ajouter un client', editProducts: 'Modifier le produit', editCustomers: 'Modifier le client',
       search: 'Rechercher', used: '{n} sur {max} utilisés', unlimited: '{n} enregistrés', emptyProducts: 'Aucun produit. Ajoutez le premier.', emptyCustomers: 'Aucun client. Ajoutez le premier.', noMatch: 'Aucun résultat.',
-      name: 'Nom', price: 'Prix', description: 'Description (facultatif)', photo: 'Photo (facultatif)', phone: 'Téléphone (facultatif)', email: 'E-mail (facultatif)', notes: 'Notes (facultatif)',
+      name: 'Nom', bargain: 'Laisser l’IA négocier ce produit', minPrice: 'Prix le plus bas accepté', bargainHelp: 'L’IA part de votre prix et descend par étapes. Elle ne va jamais plus bas et ne révèle jamais ce chiffre.', bargainTo: 'Négociable jusqu’à {min}', e_min: 'Saisissez un nombre inférieur au prix.', price: 'Prix', description: 'Description (facultatif)', photo: 'Photo (facultatif)', phone: 'Téléphone (facultatif)', email: 'E-mail (facultatif)', notes: 'Notes (facultatif)',
       save: 'Enregistrer', saving: 'Enregistrement…', cancel: 'Annuler', edit: 'Modifier', del: 'Supprimer', confirm: 'Supprimer « {name} » ? Cette action est définitive.',
       e_name: 'Saisissez au moins 2 caractères.', e_price: 'Saisissez un prix, par exemple 2500 ou 19.99.', e_long: '500 caractères maximum.', e_phone: 'Numéro de téléphone non valide.', e_email: 'Adresse e-mail non valide.',
       limit_reached: 'Limite de {max} atteinte. Passez à une offre supérieure.', trial_ended: 'Votre essai est terminé. Vous pouvez consulter vos données, sans en ajouter ni les modifier.', photo_type: 'Choisissez une photo JPG, PNG ou WebP.', photo_too_big: 'Photo trop lourde.', fail: 'Une erreur est survenue. Vérifiez que le serveur fonctionne.', saved: 'Enregistré.', photoFail: 'Le produit est enregistré, mais pas la photo.' }
@@ -99,6 +99,7 @@
       var body = [el('h3', { text: item.name })];
       if (view === 'products') {
         body.push(el('p', { class: 'cat-price', text: money(item.price, item.currency || data.currency) }));
+        if (item.minPrice) body.push(el('p', { class: 'hint-small', text: t('bargainTo', { min: money(item.minPrice, item.currency || data.currency) }) }));
         if (item.description) body.push(el('p', { text: item.description }));
         var pic = item.photo ? el('img', { src: item.photo, alt: item.name, loading: 'lazy', class: 'cat-pic' }) : el('div', { class: 'cat-pic cat-nopic', 'aria-hidden': 'true', text: item.name.charAt(0).toUpperCase() });
         list.appendChild(el('article', { class: 'card cat-card' }, [pic, el('div', {}, body), actions]));
@@ -157,8 +158,18 @@
         suggest.disabled = false; suggest.textContent = label;
       });
       rows[3].appendChild(suggest);
+      var tick = el('input', { type: 'checkbox', id: 'cat_bargain' });
+      var low = el('input', { type: 'text', id: 'cat_minPrice', inputmode: 'decimal' });
+      low.value = item && item.minPrice ? item.minPrice : '';
+      tick.checked = Boolean(low.value);
+      errors.minPrice = el('span', { class: 'cat-err' });
+      var lowRow = el('div', { class: 'auth-field' }, [el('label', { for: 'cat_minPrice', text: t('minPrice') }), low, el('p', { class: 'hint-small', text: t('bargainHelp') }), errors.minPrice]);
+      lowRow.hidden = !tick.checked;
+      tick.addEventListener('change', function () { lowRow.hidden = !tick.checked; });
+      inputs.bargain = tick; inputs.minPrice = low;
+      var tickRow = el('label', { class: 'cat-check', for: 'cat_bargain' }, [tick, el('span', { text: t('bargain') })]);
       // photo first, so the name can be filled from it
-      rows = [rows[3], rows[0], rows[1], rows[2]];
+      rows = [rows[3], rows[0], rows[1], tickRow, lowRow, rows[2]];
     }
     var save = el('button', { type: 'submit', class: 'btn btn-primary', text: t('save') });
     var cancel = el('button', { type: 'button', class: 'btn btn-outline', text: t('cancel') });
@@ -176,6 +187,11 @@
       var body = {};
       Object.keys(inputs).forEach(function (k) { if (k !== 'photo') body[k] = inputs[k].value.trim(); });
       if (body.price !== undefined) body.price = body.price.replace(/,/g, '');
+      if (inputs.bargain) {
+        delete body.bargain;
+        body.minPrice = inputs.bargain.checked ? body.minPrice.replace(/,/g, '') : '';
+        if (inputs.bargain.checked && !body.minPrice) { errors.minPrice.textContent = t('e_min'); return; }
+      }
       save.disabled = true; save.textContent = t('saving');
       try {
         var file = inputs.photo && inputs.photo.files[0];

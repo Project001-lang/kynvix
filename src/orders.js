@@ -67,7 +67,10 @@ function mountOrders(app, { db, requireUser, requireCsrf, access, blockedReason 
       const qty = Number(item && item.qty);
       if (!product || !Number.isInteger(qty) || qty < 1 || qty > 9999) return bad(res, 'need_items');
       if (product.currency !== a.business.currency) return bad(res, 'currency_changed');
-      lines.push({ product, qty });
+      // A bargained price can be recorded instead of the normal one.
+      const typed = item.price === undefined || item.price === '' ? product.price_cents : toCents(item.price);
+      if (!(typed >= 0)) return bad(res, 'need_items');
+      lines.push({ product: { ...product, price_cents: typed }, qty });
     }
     const note = typeof body.note === 'string' ? body.note.trim().slice(0, 500) : '';
     const id = create(userId, customer, lines, a.business.currency, note);

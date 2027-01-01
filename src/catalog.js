@@ -26,7 +26,10 @@ function validateProduct(body) {
   if (!/^\d{1,10}(\.\d{1,2})?$/.test(price)) fields.price = 'price';
   const description = clean(body.description);
   if (description.length > 500) fields.description = 'long';
-  return { fields, value: { name, priceCents: Math.round(Number(price) * 100), description } };
+  // Lowest price the AI may bargain down to. Empty = no bargaining.
+  const low = clean(String(body.minPrice ?? ''));
+  if (low && (!/^\d{1,10}(\.\d{1,2})?$/.test(low) || !(Number(low) > 0) || !(Number(low) < Number(price)))) fields.minPrice = 'min';
+  return { fields, value: { name, priceCents: Math.round(Number(price) * 100), description, minCents: Math.round(Number(low || 0) * 100) } };
 }
 
 function validateCustomer(body) {
@@ -110,15 +113,15 @@ function mountCatalog(app, { db, uploadDir, requireUser, requireCsrf, isOwnerId 
     return { one };
   }
 
-  const insProduct = db.prepare('INSERT INTO products (user_id, name, price_cents, currency, description) VALUES (?, ?, ?, ?, ?)');
-  const updProduct = db.prepare('UPDATE products SET name = ?, price_cents = ?, description = ? WHERE id = ? AND user_id = ?');
+  const insProduct = db.prepare('INSERT INTO products (user_id, name, price_cents, currency, description, min_price_cents) VALUES (?, ?, ?, ?, ?, ?)');
+  const updProduct = db.prepare('UPDATE products SET name = ?, price_cents = ?, description = ?, min_price_cents = ? WHERE id = ? AND user_id = ?');
   const products = resource('products', {
     validate: validateProduct,
     columns: '*',
     searchable: ['name', 'description'],
-    toPublic: (r) => ({ id: r.id, name: r.name, price: r.price_cents / 100, currency: r.currency, description: r.description, photo: r.photo_file ? `/api/products/${r.id}/photo?v=${r.photo_file.slice(0, 8)}` : null }),
-    insert: (u, v, b) => Number(insProduct.run(u, v.name, v.priceCents, b.currency, v.description).lastInsertRowid),
-    update: (id, u, v) => updProduct.run(v.name, v.priceCents, v.description, id, u),
+    toPublic: (r) => ({ id: r.id, name: r.name, price: r.price_cents / 100, currency: r.currency, description: r.description, minPrice: r.min_price_cents ? r.min_price_cents / 100 : '', photo: r.photo_file ? `/api/products/${r.id}/photo?v=${r.photo_file.slice(0, 8)}` : null }),
+    insert: (u, v, b) => Number(insProduct.run(u, v.name, v.priceCents, b.currency, v.description, v.minCents).lastInsertRowid),
+    update: (id, u, v) => updProduct.run(v.name, v.priceCents, v.description, v.minCents, id, u),
   });
 
   const insCustomer = db.prepare('INSERT INTO customers (user_id, name, phone, email, notes) VALUES (?, ?, ?, ?, ?)');

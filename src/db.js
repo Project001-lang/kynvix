@@ -124,6 +124,12 @@ function openDatabase(dbPath) {
   addColumn('products', 'photo_file', "TEXT NOT NULL DEFAULT ''");
   for (const c of ['slug', 'bank_name', 'bank_account_name', 'bank_account_number', 'bank_note']) addColumn('businesses', c, "TEXT NOT NULL DEFAULT ''");
   addColumn('businesses', 'shop_on', 'INTEGER NOT NULL DEFAULT 0');
+  addColumn('products', 'min_price_cents', 'INTEGER NOT NULL DEFAULT 0'); // lowest price the AI may go to; 0 = no bargaining
+  db.exec(`CREATE TABLE IF NOT EXISTS bargains (
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    phone TEXT NOT NULL, product_id INTEGER NOT NULL REFERENCES products(id) ON DELETE CASCADE,
+    price_cents INTEGER NOT NULL, msg_id INTEGER NOT NULL, at INTEGER NOT NULL
+  );`);
   addColumn('customers', 'notes', "TEXT NOT NULL DEFAULT ''");
 
   addColumn('orders', 'number', 'INTEGER NOT NULL DEFAULT 0');

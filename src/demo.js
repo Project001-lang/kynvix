@@ -29,6 +29,7 @@ async function seed(db) {
     u, new Date(now).toISOString(), new Date(now + 30 * 86400000).toISOString());
     const product = (name, cents, text) => add('INSERT INTO products (user_id, name, price_cents, currency, description) VALUES (?, ?, ?, ?, ?)', u, name, cents, 'NGN', text);
     const red = product('Red leather bag', 1500000, 'Hand stitched, with a long strap.');
+    db.prepare('UPDATE products SET min_price_cents = 1200000 WHERE id = ?').run(red);
     const wallet = product('Black wallet', 450000, 'Slim, with six card slots.');
     product('Brown tote', 1200000, 'Roomy everyday bag.');
     const customer = (name) => add("INSERT INTO customers (user_id, name, phone, email, notes) VALUES (?, ?, '', '', 'Made-up demo customer')", u, name);
@@ -44,7 +45,9 @@ async function seed(db) {
     const chat = [
       ['in', 'Good morning, how much is the red bag?'],
       ['out', 'Good morning! I am the shop assistant. The red leather bag is NGN 15,000.'],
-      ['in', '🎤 You dey deliver to Ikeja?'],
+      ['in', 'Ah, too cost. I get 12k'],
+      ['out', 'I understand. For you I can do NGN 14,250.'],
+      ['in', '🎤 Okay. You dey deliver to Ikeja?'],
       ['out', 'Yes, we deliver in Lagos. Delivery na NGN 2,000. You want one?'],
       ['in', 'Yes. Send your account'],
       ['out', 'Bank: Demo Bank\nAccount name: Ada Bags (demo)\nAccount number: 0000000000'],

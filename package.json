@@ -9,7 +9,7 @@
   },
   "scripts": {
     "start": "node server.js",
-    "test": "node --test tests/auth.test.js tests/dashboard.test.js tests/catalog.test.js tests/orders.test.js tests/whatsapp.test.js tests/ai.test.js tests/shop.test.js tests/demo.test.js"
+    "test": "node --test tests/auth.test.js tests/dashboard.test.js tests/catalog.test.js tests/orders.test.js tests/whatsapp.test.js tests/ai.test.js tests/shop.test.js tests/demo.test.js tests/bargain.test.js"
   },
   "dependencies": {
     "argon2": "^0.41.1",

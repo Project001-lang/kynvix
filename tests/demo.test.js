@@ -20,7 +20,7 @@ test('preview mode: visitors can look at the demo shop but change nothing', asyn
     const get = async (url) => (await fetch(base + url, { headers: { cookie } })).json();
     assert.equal((await get('/api/products')).total, 3);
     const inbox = await get('/api/inbox');
-    assert.equal(inbox.items.length, 6);
+    assert.equal(inbox.items.length, 8);
     assert.equal(inbox.connected, true);
     assert.equal((await fetch(`${base}/api/admin/users`, { headers: { cookie } })).status, 403);
 

@@ -4,13 +4,13 @@
   var T = {
     en: { newOrder: 'New order', search: 'Search customer or order number', all: 'All orders', unpaid: 'Not fully paid', undelivered: 'Not delivered', empty: 'No orders yet.', noMatch: 'Nothing matches.', order: 'Order', total: 'Total', paid: 'Paid', balance: 'Balance', unpaidB: 'Unpaid', partB: 'Part paid', paidB: 'Paid', pending: 'Not delivered', delivered: 'Delivered', cancelled: 'Cancelled',
       recordPay: 'Record payment', markDelivered: 'Mark delivered', undoDelivery: 'Mark not delivered', cancelOrder: 'Cancel order', reopen: 'Reopen', del: 'Delete', confirmDel: 'Delete order {n}? Its recorded payments are deleted too.', confirmCancel: 'Cancel order {n}?',
-      customer: 'Customer', choose: 'Choose…', product: 'Product', qty: 'Qty', addLine: 'Add another product', remove: 'Remove', note: 'Note (optional)', create: 'Create order', cancel: 'Cancel', needFirst: 'Add at least one customer and one product first.',
+      customer: 'Customer', choose: 'Choose…', product: 'Product', each: 'Price each', qty: 'Qty', addLine: 'Add another product', remove: 'Remove', note: 'Note (optional)', create: 'Create order', cancel: 'Cancel', needFirst: 'Add at least one customer and one product first.',
       amount: 'Amount', method: 'Paid by', savePay: 'Save payment', cash: 'Cash', bank: 'Bank transfer', card: 'Card', paypal: 'PayPal', crypto: 'Cryptocurrency', other: 'Other',
       received: 'Total received', noPay: 'No payments recorded yet. Open Orders and press “Record payment”.', removePay: 'Remove', confirmPay: 'Remove this payment?', hint: 'This records money you have received. It does not charge anyone.',
       need_customer: 'Choose a customer.', need_items: 'Choose a product and a quantity of 1 or more.', currency_changed: 'A product is priced in your old currency. Edit its price first.', has_payments: 'Remove this order’s payments before cancelling it.', bad_amount: 'Enter an amount no bigger than the balance.', bad_method: 'Choose how they paid.' },
     fr: { newOrder: 'Nouvelle commande', search: 'Client ou numéro de commande', all: 'Toutes les commandes', unpaid: 'Pas entièrement payées', undelivered: 'Non livrées', empty: 'Aucune commande.', noMatch: 'Aucun résultat.', order: 'Commande', total: 'Total', paid: 'Payé', balance: 'Reste', unpaidB: 'Impayée', partB: 'Payée en partie', paidB: 'Payée', pending: 'Non livrée', delivered: 'Livrée', cancelled: 'Annulée',
       recordPay: 'Noter un paiement', markDelivered: 'Marquer livrée', undoDelivery: 'Marquer non livrée', cancelOrder: 'Annuler la commande', reopen: 'Rouvrir', del: 'Supprimer', confirmDel: 'Supprimer la commande {n} ? Ses paiements seront aussi supprimés.', confirmCancel: 'Annuler la commande {n} ?',
-      customer: 'Client', choose: 'Choisir…', product: 'Produit', qty: 'Qté', addLine: 'Ajouter un produit', remove: 'Retirer', note: 'Note (facultatif)', create: 'Créer la commande', cancel: 'Fermer', needFirst: 'Ajoutez d’abord un client et un produit.',
+      customer: 'Client', choose: 'Choisir…', product: 'Produit', each: 'Prix unitaire', qty: 'Qté', addLine: 'Ajouter un produit', remove: 'Retirer', note: 'Note (facultatif)', create: 'Créer la commande', cancel: 'Fermer', needFirst: 'Ajoutez d’abord un client et un produit.',
       amount: 'Montant', method: 'Payé par', savePay: 'Enregistrer', cash: 'Espèces', bank: 'Virement', card: 'Carte', paypal: 'PayPal', crypto: 'Cryptomonnaie', other: 'Autre',
       received: 'Total reçu', noPay: 'Aucun paiement. Ouvrez Commandes puis « Noter un paiement ».', removePay: 'Retirer', confirmPay: 'Retirer ce paiement ?', hint: 'Ceci note l’argent reçu. Personne n’est débité.',
       need_customer: 'Choisissez un client.', need_items: 'Choisissez un produit et une quantité d’au moins 1.', currency_changed: 'Un produit est dans votre ancienne devise. Modifiez son prix.', has_payments: 'Retirez les paiements avant d’annuler.', bad_amount: 'Saisissez un montant inférieur ou égal au reste.', bad_method: 'Choisissez le moyen de paiement.' }
@@ -137,8 +137,9 @@
       var v = 0;
       Array.from(lines.children).forEach(function (row) {
         var p = products.find(function (x) { return String(x.id) === row.querySelector('select').value; });
-        var q = Number(row.querySelector('input').value);
-        if (p && q > 0) v += p.price * q;
+        var q = Number(row.querySelector('input[type=number]').value);
+        var each = Number(row.querySelector('.ord-each').value.replace(/,/g, ''));
+        if (p && q > 0 && each >= 0) v += each * q;
       });
       total.textContent = t('total') + ': ' + ui.money(Math.round(v * 100) / 100, data.currency);
     }
@@ -146,17 +147,24 @@
       var p = select([['', t('choose')]].concat(products.map(function (x) { return [x.id, x.name + ' — ' + ui.money(x.price, x.currency)]; })));
       p.setAttribute('aria-label', t('product'));
       var q = el('input', { type: 'number', min: '1', step: '1', value: '1', 'aria-label': t('qty') });
-      var row = el('div', { class: 'ord-line' }, [p, q]);
+      var each = el('input', { type: 'text', inputmode: 'decimal', class: 'ord-each', placeholder: t('each'), 'aria-label': t('each') });
+      var row = el('div', { class: 'ord-line' }, [p, q, each]);
+      p.addEventListener('change', function () {
+        var found = products.find(function (x) { return String(x.id) === p.value; });
+        each.value = found ? found.price : '';
+        sum();
+      });
+      each.addEventListener('input', sum);
       var x = button('×', 'btn-outline btn-sm', function () { if (lines.children.length > 1) { row.remove(); sum(); } });
       x.setAttribute('aria-label', t('remove'));
       row.appendChild(x);
-      p.addEventListener('change', sum); q.addEventListener('input', sum);
+      q.addEventListener('input', sum);
       lines.appendChild(row); sum();
     }
     line();
     var note = el('textarea', { maxlength: '500' });
     dialog(t('newOrder'), [field(t('customer'), 'ord_customer', customer), el('div', { class: 'auth-field' }, [el('label', { text: t('product') }), lines, button(t('addLine'), 'btn-outline btn-sm', line)]), total, field(t('note'), 'ord_note', note)], t('create'), function () {
-      var items = Array.from(lines.children).map(function (row) { return { productId: row.querySelector('select').value, qty: Number(row.querySelector('input').value) }; });
+      var items = Array.from(lines.children).map(function (row) { return { productId: row.querySelector('select').value, qty: Number(row.querySelector('input[type=number]').value), price: row.querySelector('.ord-each').value.replace(/,/g, '').trim() }; });
       return api('POST', '/api/orders', { customerId: customer.value, items: items, note: note.value });
     });
   }
