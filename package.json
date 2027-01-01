@@ -1,0 +1,21 @@
+{
+  "name": "kynvix",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kynvix landing page with its own Node.js/Express/SQLite backend (signup, login, email verification, admin).",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/auth.test.js tests/dashboard.test.js tests/catalog.test.js tests/orders.test.js tests/whatsapp.test.js tests/ai.test.js tests/shop.test.js tests/demo.test.js"
+  },
+  "dependencies": {
+    "argon2": "^0.41.1",
+    "better-sqlite3": "^12.11.1",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "nodemailer": "^11.4.1"
+  }
+}
