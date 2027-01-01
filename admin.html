@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kynvix — Admin (owner only)</title>
+<style>
+  :root{
+    --bg:#F7F4EE; --surface:#fff; --ink:#15123A; --ink2:#524D6F; --line:rgba(21,18,58,.12);
+    --indigo:#3B2BC8; --indigo-deep:#221873; --coral:#FF6B52; --coral-cta:#D9432D;
+    --mint:#0F5B43; --mint-bg:#DDF6EB; --danger:#B3261E; --danger-bg:#FFE7E0;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink2);font-size:16px;line-height:1.55}
+  .wrap{max-width:1020px;margin:0 auto;padding:28px 18px 64px}
+  header{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:22px}
+  h1{font-size:28px;color:var(--ink);margin:0;letter-spacing:-.02em}
+  h1 small{display:block;font-size:14px;font-weight:600;color:var(--ink2);margin-top:4px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:999px;font:inherit;font-weight:800;font-size:15px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;background:#fff;color:var(--indigo-deep)}
+  .btn-primary{background:linear-gradient(180deg,#E7553C,var(--coral-cta));color:#fff}
+  .btn-outline{border-color:rgba(59,43,200,.3)}
+  .btn:disabled{opacity:.6;cursor:wait}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 20px 44px -28px rgba(24,18,82,.35)}
+  .msg{border-radius:14px;padding:14px 16px;margin-bottom:18px;font-weight:600}
+  .msg.ok{background:var(--mint-bg);color:var(--mint)}
+  .msg.err{background:var(--danger-bg);color:var(--danger)}
+  .msg[hidden]{display:none}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th,td{text-align:start;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--ink);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+  .pill{display:inline-block;padding:3px 10px;border-radius:999px;background:#ECE8FF;color:var(--indigo-deep);font-weight:800;font-size:13px}
+  .yes{color:var(--mint);font-weight:800}
+  .no{color:var(--danger);font-weight:800}
+  .empty{padding:26px;text-align:center;color:var(--ink2)}
+  @media(max-width:640px){ table,thead,tbody,tr,th,td{display:block} thead{display:none} tr{border:1px solid var(--line);border-radius:14px;margin-bottom:12px;padding:6px 12px} td{border-bottom:0;padding:7px 0} td::before{content:attr(data-label);display:block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--ink)} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Kynvix admin <small>Owner-only list of sign-ups</small></h1>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn btn-outline" href="/">Website</a>
+      <button class="btn btn-primary" id="logoutBtn" type="button">Log out</button>
+    </div>
+  </header>
+
+  <div class="msg err" id="errorBox" role="alert" hidden></div>
+  <div class="msg ok" id="okBox" hidden></div>
+
+  <div class="card">
+    <div id="loading" class="empty">Loading sign-ups…</div>
+    <div id="tableWrap" hidden>
+      <table>
+        <thead>
+          <tr><th scope="col">Date</th><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Country</th><th scope="col">Plan</th><th scope="col">Email verified</th></tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="empty" id="emptyBox" hidden>No sign-ups yet.</div>
+    </div>
+    <div id="denied" hidden>
+      <p><strong>This page is only for the site owner.</strong></p>
+      <p id="deniedText">Please log in with the owner account (the email set as <code>ADMIN_EMAIL</code> in the server's <code>.env</code> file), then reload this page.</p>
+      <p><a class="btn btn-primary" href="/?auth=login">Go to log in</a></p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var errorBox = document.getElementById('errorBox');
+  var okBox = document.getElementById('okBox');
+  var loading = document.getElementById('loading');
+  var tableWrap = document.getElementById('tableWrap');
+  var denied = document.getElementById('denied');
+  var rows = document.getElementById('rows');
+  var emptyBox = document.getElementById('emptyBox');
+  var logoutBtn = document.getElementById('logoutBtn');
+  var csrfToken = null;
+
+  function showError(message) {
+    errorBox.textContent = message || 'Something went wrong.';
+    errorBox.hidden = false;
+  }
+  function showOk(message) {
+    okBox.textContent = message;
+    okBox.hidden = false;
+  }
+  function deny(message) {
+    loading.hidden = true;
+    tableWrap.hidden = true;
+    denied.hidden = false;
+    if (message) showError(message);
+  }
+
+  async function ensureCsrf() {
+    var res = await fetch('/api/csrf', { credentials: 'same-origin' });
+    var data = await res.json().catch(function () { return {}; });
+    if (data.csrfToken) csrfToken = data.csrfToken;
+    return csrfToken;
+  }
+
+  async function load() {
+    try {
+      var meRes = await fetch('/api/auth/me', { credentials: 'same-origin' });
+      var me = await meRes.json().catch(function () { return {}; });
+      if (!me.user) { deny('You are not logged in.'); return; }
+      if (!me.user.isAdmin) { deny('You are logged in as ' + me.user.email + ', but this page is only for the site owner. If you are the owner, first open the verification link for your email.'); return; }
+
+      var res = await fetch('/api/admin/users', { credentials: 'same-origin' });
+      var data = await res.json().catch(function () { return {}; });
+      if (!res.ok) { deny(data.error || 'Could not load sign-ups.'); return; }
+
+      loading.hidden = true;
+      denied.hidden = true;
+      tableWrap.hidden = false;
+      var users = data.users || [];
+      emptyBox.hidden = users.length !== 0;
+      showOk(users.length + (users.length === 1 ? ' sign-up' : ' sign-ups') + ' — logged in as ' + me.user.email);
+
+      users.forEach(function (u) {
+        var tr = document.createElement('tr');
+        function cell(label, value) {
+          var td = document.createElement('td');
+          td.setAttribute('data-label', label);
+          if (value && value.nodeType === 1) td.appendChild(value); else td.textContent = value || '—';
+          return td;
+        }
+        var date = u.createdAt ? new Date(u.createdAt).toLocaleString() : '—';
+        var plan = document.createElement('span');
+        plan.className = 'pill';
+        plan.textContent = u.plan;
+        var verified = document.createElement('span');
+        verified.className = u.emailVerified ? 'yes' : 'no';
+        verified.textContent = u.emailVerified ? 'Verified' : 'Not yet';
+        tr.appendChild(cell('Date', date));
+        tr.appendChild(cell('Name', u.fullName));
+        tr.appendChild(cell('Email', u.email));
+        tr.appendChild(cell('Country', u.country));
+        tr.appendChild(cell('Plan', plan));
+        tr.appendChild(cell('Email verified', verified));
+        rows.appendChild(tr);
+      });
+    } catch (err) {
+      loading.hidden = true;
+      showError('Could not connect to the server. Is it running? (npm start)');
+    }
+  }
+
+  logoutBtn.addEventListener('click', async function () {
+    logoutBtn.disabled = true;
+    try {
+      await ensureCsrf();
+      await fetch('/api/auth/logout', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json', 'x-csrf-token': csrfToken || '' },
+        body: '{}',
+      });
+    } catch (err) { /* still redirect below */ }
+    window.location.href = '/';
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>

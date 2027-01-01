@@ -122,6 +122,8 @@ function openDatabase(dbPath) {
   };
   addColumn('products', 'description', "TEXT NOT NULL DEFAULT ''");
   addColumn('products', 'photo_file', "TEXT NOT NULL DEFAULT ''");
+  for (const c of ['slug', 'bank_name', 'bank_account_name', 'bank_account_number', 'bank_note']) addColumn('businesses', c, "TEXT NOT NULL DEFAULT ''");
+  addColumn('businesses', 'shop_on', 'INTEGER NOT NULL DEFAULT 0');
   addColumn('customers', 'notes', "TEXT NOT NULL DEFAULT ''");
 
   addColumn('orders', 'number', 'INTEGER NOT NULL DEFAULT 0');
@@ -143,6 +145,18 @@ function openDatabase(dbPath) {
     body TEXT NOT NULL, status TEXT NOT NULL, at INTEGER NOT NULL
   );
   CREATE INDEX IF NOT EXISTS idx_wa_user ON wa_messages(user_id, at);`);
+
+  addColumn('wa_messages', 'ai', 'INTEGER NOT NULL DEFAULT 0');
+  addColumn('wa_messages', 'media', "TEXT NOT NULL DEFAULT ''");
+  db.exec(`CREATE TABLE IF NOT EXISTS ai_settings (
+    user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+    mode TEXT NOT NULL DEFAULT 'off', notes TEXT NOT NULL DEFAULT '', error TEXT NOT NULL DEFAULT ''
+  );
+  CREATE TABLE IF NOT EXISTS wa_chats (
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    phone TEXT NOT NULL, paused INTEGER NOT NULL DEFAULT 0, needs TEXT NOT NULL DEFAULT '', draft TEXT NOT NULL DEFAULT '',
+    PRIMARY KEY (user_id, phone)
+  );`);
 
   return db;
 }

@@ -44,7 +44,7 @@ function validateCustomer(body) {
   return { fields, value: { name, phone, email, notes } };
 }
 
-function mountCatalog(app, { db, uploadDir, requireUser, requireCsrf }) {
+function mountCatalog(app, { db, uploadDir, requireUser, requireCsrf, isOwnerId = () => false }) {
   fs.mkdirSync(uploadDir, { recursive: true });
   const business = db.prepare('SELECT * FROM businesses WHERE user_id = ?');
 
@@ -52,6 +52,7 @@ function mountCatalog(app, { db, uploadDir, requireUser, requireCsrf }) {
   function access(userId) {
     const b = business.get(userId);
     const active = Boolean(b) && new Date(b.trial_ends_at).getTime() > Date.now();
+    if (b && isOwnerId(userId)) return { business: b, active: true, limits: LIMITS.company };
     return { business: b, active, limits: LIMITS.trial };
   }
   function blockedReason(a) {

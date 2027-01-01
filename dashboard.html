@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem("kx.theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<title>Kynvix — Dashboard</title>
+<meta name="description" content="Your Kynvix dashboard.">
+<style>
+/* ================= Tokens (same family as the landing page) ================= */
+:root{
+  --bg:#F7F4EE; --bg-soft:#FBF9F4; --surface:#FFFFFF;
+  --ink:#15123A; --ink-2:#524D6F; --ink-3:#7B7695;
+  --indigo:#3B2BC8; --indigo-deep:#221873; --indigo-ink:#1A145A; --indigo-soft:#ECE8FF;
+  --coral:#FF6B52; --coral-soft:#FFE7E0; --coral-text:#DA4530; --coral-cta:#D9432D;
+  --mint:#0F5B43; --mint-soft:#DDF6EB; --butter:#FFD36E; --butter-soft:#FFF0CC;
+  --line:rgba(21,18,58,.10); --line-strong:rgba(21,18,58,.18);
+  --shadow-sm:0 8px 24px -12px rgba(24,18,82,.18); --shadow-md:0 28px 60px -30px rgba(24,18,82,.35);
+  --ease:cubic-bezier(.22,.72,.22,1); --ease-out:cubic-bezier(.16,1,.3,1);
+  --font-sans:"Avenir Next","Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --font-serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,"Times New Roman",serif;
+  --sidebar-w:252px;
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0F0D22; --bg-soft:#17142E; --surface:#1A1736;
+  --ink:#F4F2FF; --ink-2:#C3BEE3; --ink-3:#9B95C2;
+  --indigo:#A99BFF; --indigo-deep:#DDD8FF; --indigo-soft:#2A2456;
+  --coral-soft:#3A201E; --coral-text:#FF9A86;
+  --mint-soft:#123B2E; --mint:#8FE3C0; --butter-soft:#3B2F14;
+  --line:rgba(255,255,255,.12); --line-strong:rgba(255,255,255,.22);
+}
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--font-sans);font-size:17px;line-height:1.6;color:var(--ink-2);background:var(--bg);-webkit-font-smoothing:antialiased;min-height:100vh}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+:focus-visible{outline:3px solid rgba(59,43,200,.55);outline-offset:2px;border-radius:8px}
+[hidden]{display:none !important}
+.num{direction:ltr;unicode-bidi:isolate}
+h1,h2,h3{color:var(--ink);line-height:1.12;letter-spacing:-.03em;font-weight:800}
+h1 em,h2 em{font-family:var(--font-serif);font-style:italic;font-weight:500;color:var(--coral-text)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--indigo);background:var(--indigo-soft);padding:7px 13px;border-radius:999px;margin-bottom:12px}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 4px rgba(255,107,82,.18)}
+
+/* ================= Buttons ================= */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:11px 22px;border-radius:999px;font-size:16px;font-weight:800;border:1.5px solid transparent;transition:transform .22s var(--ease),box-shadow .22s var(--ease),background .22s}
+.btn-primary{color:#fff;background:linear-gradient(180deg,#E7553C,var(--coral-cta) 60%,#CD3B25);box-shadow:0 14px 28px -14px rgba(217,67,45,.8)}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-outline{background:var(--surface);border-color:var(--line-strong);color:var(--indigo-deep)}
+.btn-outline:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.btn-block{width:100%}
+.btn[disabled]{opacity:.6;cursor:wait;transform:none}
+.btn-sm{min-height:42px;padding:8px 16px;font-size:15px}
+
+/* ================= Layout ================= */
+.app{display:grid;grid-template-columns:var(--sidebar-w) 1fr;min-height:100vh}
+.sidebar{
+  position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:8px;
+  padding:22px 16px;background:var(--bg-soft);border-inline-end:1px solid var(--line);z-index:20;
+}
+.brand{display:flex;align-items:center;gap:10px;padding:2px 8px 18px;font-weight:900;font-size:23px;color:var(--ink);letter-spacing:-.02em}
+.brand .mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(140deg,var(--indigo),var(--indigo-deep));display:grid;place-items:center;color:#fff;flex:none}
+.brand .mark svg{width:22px;height:22px}
+.nav{display:flex;flex-direction:column;gap:5px}
+.nav-btn{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:start;padding:12px 14px;border-radius:14px;
+  font-weight:700;font-size:16px;color:var(--ink-2);transition:background .2s,color .2s,transform .2s;
+}
+.nav-btn svg{width:21px;height:21px;flex:none}
+.nav-btn:hover{background:var(--indigo-soft);color:var(--ink)}
+.nav-btn[aria-current="page"]{background:var(--indigo);color:#fff;box-shadow:0 12px 24px -12px rgba(59,43,200,.55)}
+html[data-theme="dark"] .nav-btn[aria-current="page"]{background:var(--indigo-soft);color:var(--ink)}
+.side-foot{margin-top:auto;padding:14px 12px 2px;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink-3)}
+.side-foot .biz{color:var(--ink);font-weight:800;font-size:15px;display:block;margin-bottom:2px}
+
+.mainwrap{display:flex;flex-direction:column;min-width:0}
+.topbar{
+  position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:14px clamp(16px,3.4vw,34px);background:color-mix(in srgb,var(--bg) 86%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+}
+.topbar h1{font-size:clamp(21px,3vw,27px);margin-inline-end:auto}
+.top-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.lang-select,.theme-btn{
+  min-height:42px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);
+  display:inline-flex;align-items:center;justify-content:center;font:inherit;font-size:14px;font-weight:800;
+}
+.lang-select{padding:0 12px;cursor:pointer}
+.theme-btn{width:42px;height:42px;padding:0;cursor:pointer}
+.theme-btn svg{width:19px;height:19px}
+.theme-btn .sun{display:none}
+html[data-theme="dark"] .theme-btn .moon{display:none}
+html[data-theme="dark"] .theme-btn .sun{display:block}
+.content{padding:clamp(20px,3.6vw,38px);max-width:1080px;width:100%;margin:0 auto}
+.view{animation:rise .45s var(--ease-out) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001s !important;transition-duration:.001s !important}
+  html{scroll-behavior:auto}
+}
+
+/* ================= Cards / panels ================= */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-sm);padding:clamp(20px,3vw,30px)}
+.greet h2{font-size:clamp(26px,4.4vw,38px);margin-bottom:8px}
+.greet p{max-width:62ch}
+.trial-banner{margin-top:20px;border-radius:20px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:linear-gradient(135deg,var(--indigo-deep),var(--indigo));color:#fff;box-shadow:var(--shadow-md)}
+.trial-banner.ended{background:linear-gradient(135deg,#8F2A1D,var(--coral-cta))}
+.trial-banner .tb-main{flex:1 1 260px}
+.trial-banner .tb-title{font-weight:800;font-size:18px;color:#fff}
+.trial-banner .tb-sub{color:rgba(255,255,255,.82);font-size:15px}
+.trial-track{height:8px;border-radius:999px;background:rgba(255,255,255,.28);overflow:hidden;margin-top:10px}
+.trial-fill{height:100%;border-radius:999px;background:var(--butter);width:0%;transition:width .8s var(--ease-out)}
+.trial-banner .btn{background:#fff;color:var(--indigo-deep);border-color:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow-sm);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.stat:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.stat .s-ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--indigo-soft);color:var(--indigo);margin-bottom:12px}
+.stat .s-ico svg{width:22px;height:22px}
+.stat .s-num{font-size:clamp(24px,3.4vw,32px);font-weight:900;color:var(--ink);letter-spacing:-.02em;line-height:1.1}
+.stat .s-label{font-size:14.5px;font-weight:700;color:var(--ink-3);margin-top:3px}
+.empty-state{margin-top:20px;text-align:center;padding:clamp(26px,4vw,40px)}
+.empty-state .e-ico{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:var(--coral-soft);color:var(--coral-text);display:grid;place-items:center}
+.empty-state .e-ico svg{width:32px;height:32px}
+.empty-state h3{font-size:21px;margin-bottom:8px}
+.empty-state p{max-width:52ch;margin:0 auto 18px}
+.alert{border-radius:16px;padding:14px 17px;margin-bottom:18px;font-weight:600;font-size:15.5px}
+.alert.error{background:var(--coral-soft);color:var(--coral-text)}
+.alert.ok{background:var(--mint-soft);color:var(--mint)}
+.coming-badge{display:inline-block;background:var(--butter-soft);color:var(--ink);font-weight:900;font-size:13px;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:6px 14px;margin-bottom:14px}
+html[data-theme="dark"] .coming-badge{color:var(--butter)}
+
+/* ================= Setup form ================= */
+.setup-head h2{font-size:clamp(25px,4vw,34px);margin-bottom:8px}
+.setup-head p{max-width:60ch;margin-bottom:6px}
+.auth-form{display:grid;gap:15px;margin-top:18px}
+.auth-field{display:grid;gap:6px}
+.auth-field label{font-size:14.5px;font-weight:800;color:var(--ink)}
+.auth-field input,.auth-field select,.auth-field textarea{
+  width:100%;min-height:52px;padding:12px 15px;border-radius:14px;border:1.5px solid var(--line-strong);
+  background:var(--surface);color:var(--ink);font:inherit;font-size:16px;
+}
+.auth-field textarea{min-height:86px;resize:vertical}
+.auth-field input:focus,.auth-field select:focus,.auth-field textarea:focus{outline:3px solid rgba(59,43,200,.35);outline-offset:1px;border-color:var(--indigo)}
+.auth-field input[aria-invalid="true"],.auth-field select[aria-invalid="true"],.auth-field textarea[aria-invalid="true"]{border-color:var(--coral)}
+.auth-row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field-error{display:none;font-size:13.5px;font-weight:700;color:var(--coral-text)}
+.auth-field.has-error .field-error{display:block}
+.hint-small{font-size:13.5px;color:var(--ink-3)}
+.loading-pulse{animation:pulse 1.4s ease-in-out infinite;text-align:center;padding:44px 20px;font-weight:700}
+@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:860px){
+  .app{grid-template-columns:1fr}
+  .sidebar{position:sticky;top:0;height:auto;padding:12px 14px 10px;flex-direction:column;gap:10px;border-inline-end:0;border-bottom:1px solid var(--line)}
+  .brand{padding:0 2px 4px;font-size:20px}
+  .nav{flex-direction:row;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav-btn{width:auto;flex:0 0 auto;padding:10px 14px;border-radius:999px}
+  .side-foot{display:none}
+}
+@media(max-width:480px){
+  .stats{grid-template-columns:1fr 1fr;gap:11px}
+  .stat{padding:15px}
+  .auth-row2{grid-template-columns:1fr}
+  .topbar h1{font-size:20px}
+}
+/* phones: keep the page as wide as the screen; the menu scrolls sideways */
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.sidebar,.app>*{min-width:0}}
+/* dark mode: keep the trial banner readable */
+html[data-theme="dark"] .trial-banner{background:linear-gradient(135deg,#241B6B,#3A2AA8)}
+html[data-theme="dark"] .trial-banner.ended{background:linear-gradient(135deg,#6E2016,#A83A2A)}
+html[data-theme="dark"] .trial-banner .btn{background:#fff;color:#241B6B}
+/* products and customers */
+.cat-bar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.cat-search{flex:1 1 220px;min-height:48px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:12px}
+.cat-rows{display:grid;gap:12px;margin-top:12px}
+.cat-empty{grid-column:1/-1;text-align:center}
+.cat-card{display:flex;flex-direction:column;gap:10px;padding:14px;overflow-wrap:anywhere;min-width:0}
+.cat-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:18px 20px;overflow-wrap:anywhere}
+.cat-pic{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;background:var(--indigo-soft)}
+.cat-nopic{display:grid;place-items:center;font-size:44px;font-weight:800;color:var(--indigo)}
+.cat-price{font-weight:800;color:var(--indigo);font-size:19px}
+.cat-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+.cat-dialog{margin:auto;width:min(480px,calc(100vw - 24px));max-height:calc(100vh - 24px);border:1px solid var(--line);border-radius:24px;padding:24px;background:var(--surface);color:var(--ink-2)}
+.cat-dialog::backdrop{background:rgba(15,13,34,.6)}
+.cat-dialog input,.cat-dialog textarea{width:100%;min-height:48px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+.cat-dialog textarea{min-height:90px}
+.cat-err{display:block;color:var(--coral-text);font-size:13.5px;font-weight:700}
+/* orders and payments */
+.ord-filter{flex:0 1 230px}
+.ord-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.ord-card{padding:18px 20px;overflow-wrap:anywhere;min-width:0}
+.ord-card .cat-actions{margin-top:12px}
+.ord-badges{display:flex;gap:8px;flex-wrap:wrap}
+.ord-badge{padding:4px 12px;border-radius:999px;font-size:13px;font-weight:800;background:var(--butter-soft);color:var(--ink)}
+.ord-badge.paid,.ord-badge.delivered{background:var(--mint-soft)}
+.ord-badge.unpaid,.ord-badge.cancelled{background:var(--coral-soft)}
+.ord-lines{list-style:none;padding:0;margin:8px 0}
+.ord-sums{font-weight:800;color:var(--ink)}
+.ord-total{width:100%}
+.ord-line{display:grid;grid-template-columns:minmax(0,1fr) 74px auto;gap:8px;margin-bottom:8px;align-items:center}
+.cat-dialog select{width:100%;min-height:48px;padding:10px 12px;border-radius:14px;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);font:inherit;font-size:16px;min-width:0}
+@media (max-width:520px){.ord-line{grid-template-columns:1fr auto}.ord-line select{grid-column:1/-1}}
+/* inbox */
+#inboxView{display:flex;flex-direction:column;gap:12px;min-width:0}
+#inboxView[hidden]{display:none}
+.wa-chat{display:flex;flex-direction:column;gap:4px;text-align:left;width:100%;padding:14px 18px;font:inherit;color:var(--ink);cursor:pointer;min-width:0}
+.wa-preview{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wa-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;overflow-wrap:anywhere}
+.wa-log{display:flex;flex-direction:column;gap:10px;max-height:52vh;overflow-y:auto;padding:16px}
+.wa-msg{max-width:82%;align-self:flex-start;background:var(--butter-soft);color:var(--ink);border-radius:16px;padding:9px 14px;overflow-wrap:anywhere}
+.wa-msg.out{align-self:flex-end;background:var(--mint-soft)}
+.wa-msg p{margin:0;white-space:pre-wrap;color:var(--ink)}
+.wa-time{font-size:12px;opacity:.7}
+.wa-reply{display:flex;gap:8px;align-items:flex-end}
+.wa-input{flex:1;min-width:0;padding:11px 14px;border-radius:14px;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);font:inherit;font-size:16px;resize:vertical}
+.wa-ai{padding:14px 18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.wa-ai .wa-mode{flex:1 1 220px}
+.wa-ai summary{cursor:pointer;font-weight:700}
+.wa-notes{width:100%;margin:8px 0;box-sizing:border-box}
+.wa-suggest{align-self:flex-start}
+.wa-chat .ord-badge{align-self:flex-start}
+.trial-banner[hidden]{display:none}
+/* settings and tour */
+#settingsView{display:flex;flex-direction:column;gap:14px;min-width:0}
+#settingsView[hidden]{display:none}
+#settingsView .cat-actions{margin-top:12px}
+.set-link{font-weight:800;color:var(--indigo);overflow-wrap:anywhere;margin-top:10px}
+.tour-on{outline:4px solid var(--coral);outline-offset:-2px}
+.tour-card{position:fixed;z-index:50;inset-inline-end:16px;bottom:16px;width:min(360px,calc(100vw - 32px));background:var(--surface);color:var(--ink-2);border:1px solid var(--line-strong);border-radius:22px;box-shadow:var(--shadow-md);padding:20px}
+.tour-card .cat-actions{margin-top:14px}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ================= Sidebar ================= -->
+  <aside class="sidebar">
+    <a class="brand" href="/">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 20l1-5.2a8.4 8.4 0 1 1 17-3.3Z"/><path d="M8.5 10.2h.01M12 10.2h.01M15.5 10.2h.01"/></svg></span>
+      Kynvix
+    </a>
+    <nav class="nav" aria-label="Dashboard">
+      <button type="button" class="nav-btn" data-view="home" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
+        <span data-i18n="nav.home">Home</span>
+      </button>
+      <button type="button" class="nav-btn" data-view="inbox">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9h8M8 12h5"/></svg>
+        <span data-i18n="nav.inbox">Inbox</span>
+      </button>
+      <button type="button" class="nav-btn" data-view="products">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg>
+        <span data-i18n="nav.products">Products</span>
+      </button>
+      <button type="button" class="nav-btn" data-view="customers">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.8-3 2.9-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 15.2c2 .3 3.4 1.7 4 4.3"/></svg>
+        <span data-i18n="nav.customers">Customers</span>
+      </button>
+      <button type="button" class="nav-btn" data-view="orders">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21V3Z"/><path d="M9 8h6M9 12h6"/></svg>
+        <span data-i18n="nav.orders">Orders</span>
+      </button>
+      <button type="button" class="nav-btn" data-view="payments">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19"/><path d="M6 15h4"/></svg>
+        <span data-i18n="nav.payments">Payments</span>
+      </button>
+      <button type="button" class="nav-btn" data-view="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09c0 .68.4 1.3 1 1.51.6.22 1.3.07 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.05c.22.6.84 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.68 0-1.3.4-1.51 1Z"/></svg>
+        <span data-i18n="nav.settings">Settings</span>
+      </button>
+    </nav>
+    <div class="side-foot" id="sideFoot" hidden>
+      <span class="biz" id="sideBiz"></span>
+      <span id="sideTrial"></span>
+    </div>
+  </aside>
+
+  <!-- ================= Main ================= -->
+  <div class="mainwrap">
+    <header class="topbar">
+      <h1 id="pageTitle">Home</h1>
+      <div class="top-actions">
+        <a class="btn btn-outline btn-sm" id="adminLink" href="/admin" hidden>Admin</a>
+        <label class="lang-select" aria-label="Language">
+          <select id="langSelect" aria-label="Language" style="border:0;background:none;font:inherit;font-weight:800;color:inherit">
+            <option value="en">EN</option>
+            <option value="fr">FR</option>
+          </select>
+        </label>
+        <button class="theme-btn" id="themeBtn" type="button" aria-pressed="false" aria-label="Dark mode">
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button class="btn btn-outline btn-sm" id="logoutBtn" type="button">Log out</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="alert error" id="errorBox" role="alert" hidden></div>
+      <div class="alert ok" id="noticeBox" role="status" hidden></div>
+
+      <div class="card loading-pulse" id="loadingView" data-i18n="loading">Loading your dashboard…</div>
+
+      <!-- Logged-out / unverified states -->
+      <section class="card view" id="blockedView" hidden>
+        <span class="eyebrow" data-i18n="blocked.eyebrow">One small step</span>
+        <h2 id="blockedTitle" style="font-size:26px;margin-bottom:10px">Please log in</h2>
+        <p id="blockedBody" style="max-width:58ch;margin-bottom:20px">Log in to open your dashboard.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a class="btn btn-primary" id="blockedLogin" href="/?auth=login" data-i18n="blocked.loginBtn">Log in</a>
+          <button class="btn btn-outline" id="resendBtn" type="button" hidden>Resend verification email</button>
+        </div>
+      </section>
+
+      <!-- Business setup (first login) -->
+      <section class="view" id="setupView" hidden>
+        <div class="card">
+          <div class="setup-head">
+            <span class="eyebrow" data-i18n="setup.eyebrow">First things first</span>
+            <h2><span data-i18n="setup.titleA">Tell us about your</span> <em data-i18n="setup.titleEm">business</em></h2>
+            <p data-i18n="setup.sub">Two minutes. This is what your Kynvix assistant will use to answer customers, recommend products and take payment. Saving this starts your free trial.</p>
+          </div>
+          <form class="auth-form" id="setupForm" novalidate>
+            <div class="auth-field">
+              <label for="bizName" data-i18n="setup.name">Business name</label>
+              <input id="bizName" name="businessName" type="text" autocomplete="organization" required>
+              <span class="field-error" data-for="businessName"></span>
+            </div>
+            <div class="auth-row2">
+              <div class="auth-field">
+                <label for="bizCountry" data-i18n="setup.country">Country</label>
+                <select id="bizCountry" name="country" required></select>
+                <span class="field-error" data-for="country"></span>
+              </div>
+              <div class="auth-field">
+                <label for="bizCurrency" data-i18n="setup.currency">Currency</label>
+                <select id="bizCurrency" name="currency" required></select>
+                <span class="field-error" data-for="currency"></span>
+              </div>
+            </div>
+            <div class="auth-field">
+              <label for="bizSell" data-i18n="setup.sell">What do you sell?</label>
+              <textarea id="bizSell" name="whatTheySell" required data-i18n-ph="setup.sellPh" placeholder="e.g. handmade bags, cosmetics and phone accessories"></textarea>
+              <span class="field-error" data-for="whatTheySell"></span>
+            </div>
+            <div class="auth-field">
+              <label for="bizWhatsapp" data-i18n="setup.whatsapp">WhatsApp number</label>
+              <input id="bizWhatsapp" name="whatsappNumber" type="tel" autocomplete="tel" inputmode="tel" required data-i18n-ph="setup.whatsappPh" placeholder="+234 801 234 5678">
+              <span class="hint-small" data-i18n="setup.whatsappHint">Include the country code so customers can reach you on WhatsApp.</span>
+              <span class="field-error" data-for="whatsappNumber"></span>
+            </div>
+            <p class="hint-small" data-i18n="setup.payHelp">Payment details are optional. You can add them later in Settings. The AI sends them when a customer asks how to pay.</p>
+            <div class="auth-field">
+              <label for="bizBank" data-i18n="setup.bank">Bank name (optional)</label>
+              <input id="bizBank" name="bankName" type="text" autocomplete="off">
+              <span class="field-error" data-for="bankName"></span>
+            </div>
+            <div class="auth-field">
+              <label for="bizAccName" data-i18n="setup.accName">Account name (optional)</label>
+              <input id="bizAccName" name="accountName" type="text" autocomplete="off">
+              <span class="field-error" data-for="accountName"></span>
+            </div>
+            <div class="auth-field">
+              <label for="bizAccNo" data-i18n="setup.accNo">Account number (optional)</label>
+              <input id="bizAccNo" name="accountNumber" type="text" autocomplete="off">
+              <span class="field-error" data-for="accountNumber"></span>
+            </div>
+            <button class="btn btn-primary btn-block" type="submit" id="setupSubmit" data-i18n="setup.submit">Save and start my free trial</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Dashboard home + coming-soon pages -->
+      <section class="view" id="dashView" hidden>
+        <div id="homeView">
+          <div class="card greet">
+            <span class="eyebrow" data-i18n="home.eyebrow">Your shop at a glance</span>
+            <h2 id="greetTitle">Welcome</h2>
+            <p id="greetSub"></p>
+            <div class="trial-banner" id="trialBanner">
+              <div class="tb-main">
+                <div class="tb-title" id="trialTitle"></div>
+                <div class="tb-sub" id="trialSub"></div>
+                <div class="trial-track" aria-hidden="true"><div class="trial-fill" id="trialFill"></div></div>
+              </div>
+              <a class="btn" id="trialCta" href="/#pricing">See plans</a>
+            </div>
+          </div>
+
+          <div class="stats">
+            <div class="stat">
+              <span class="s-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg></span>
+              <div class="s-num num" id="statProducts">0</div><div class="s-label" data-i18n="stats.products">Products</div>
+            </div>
+            <div class="stat">
+              <span class="s-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.8-3 2.9-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 15.2c2 .3 3.4 1.7 4 4.3"/></svg></span>
+              <div class="s-num num" id="statCustomers">0</div><div class="s-label" data-i18n="stats.customers">Customers</div>
+            </div>
+            <div class="stat">
+              <span class="s-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21V3Z"/><path d="M9 8h6M9 12h6"/></svg></span>
+              <div class="s-num num" id="statOrders">0</div><div class="s-label" data-i18n="stats.orders">Orders</div>
+            </div>
+            <div class="stat">
+              <span class="s-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19"/><path d="M6 15h4"/></svg></span>
+              <div class="s-num num" id="statPayments">$0</div><div class="s-label" data-i18n="stats.payments">Payments received</div>
+            </div>
+          </div>
+
+          <div class="card empty-state" id="emptyState">
+            <span class="e-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 20l1-5.2a8.4 8.4 0 1 1 17-3.3Z"/><path d="M8.5 10.2h.01M12 10.2h.01M15.5 10.2h.01"/></svg></span>
+            <h3 data-i18n="empty.title">Your shop is ready — nothing here yet</h3>
+            <p data-i18n="empty.body">As you add products and start selling on WhatsApp, your numbers will appear here.</p>
+            <button class="btn btn-primary" type="button" data-view-link="products" data-i18n="empty.cta">Add your products</button>
+          </div>
+        </div>
+
+        <div class="card empty-state" id="comingView" hidden>
+          <span class="coming-badge" data-i18n="coming.badge">Coming soon</span>
+          <div class="e-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <h3 id="comingTitle">Products</h3>
+          <p data-i18n="coming.body">We’re building this part now. Your business is saved and your trial keeps ticking — this page will light up as soon as it’s ready.</p>
+          <button class="btn btn-outline" type="button" data-view-link="home" data-i18n="coming.back">Back to Home</button>
+        </div>
+        <div id="catalogView" hidden></div>
+        <div id="ordersView" hidden></div>
+        <div id="inboxView" hidden></div>
+        <div id="settingsView" hidden></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script src="/dashboard-data.js"></script>
+<script src="/dashboard-orders.js"></script>
+<script src="/dashboard-inbox.js"></script>
+<script src="/dashboard-settings.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var TEXT = {
+    en: {
+      'nav.home': 'Home', 'nav.inbox': 'Inbox', 'nav.products': 'Products', 'nav.customers': 'Customers', 'nav.orders': 'Orders', 'nav.payments': 'Payments', 'nav.settings': 'Settings',
+      'loading': 'Loading your dashboard…',
+      'blocked.eyebrow': 'One small step', 'blocked.loginBtn': 'Log in', 'blocked.adminLink': 'Admin',
+      'blocked.loginTitle': 'Please log in', 'blocked.loginBody': 'Log in to open your dashboard. If you don’t have an account yet, start free on the home page.',
+      'blocked.verifyTitle': 'Please verify your email', 'blocked.verifyBody': 'Your dashboard opens as soon as your email is verified. Check your inbox for the verification link — or resend it below.',
+      'blocked.resend': 'Resend verification email', 'blocked.resent': 'Verification email sent. Please check your inbox (and spam folder).',
+      'setup.eyebrow': 'First things first', 'setup.titleA': 'Tell us about your', 'setup.titleEm': 'business',
+      'setup.sub': 'Two minutes. This is what your Kynvix assistant will use to answer customers, recommend products and take payment. Saving this starts your free trial.',
+      'setup.name': 'Business name', 'setup.country': 'Country', 'setup.currency': 'Currency', 'setup.sell': 'What do you sell?',
+      'setup.sellPh': 'e.g. handmade bags, cosmetics and phone accessories', 'setup.whatsapp': 'WhatsApp number',
+      'setup.whatsappPh': '+234 801 234 5678', 'setup.whatsappHint': 'Include the country code so customers can reach you on WhatsApp.',
+      'setup.submit': 'Save and start my free trial', 'setup.chooseCountry': 'Choose your country…', 'setup.chooseCurrency': 'Choose currency…',
+      'setup.payHelp': 'Payment details are optional. You can add them later in Settings. The AI sends them when a customer asks how to pay.', 'setup.bank': 'Bank name (optional)', 'setup.accName': 'Account name (optional)', 'setup.accNo': 'Account number (optional)',
+      'setup.saved': 'Business saved — your 2-day free trial has started. Welcome aboard!',
+      'home.eyebrow': 'Your shop at a glance',
+      'greet': 'Welcome', 'greetSub': '{biz} · {sell}',
+      'trial.activeTitle': 'Free trial — {days} {dayWord} left', 'trial.day': 'day', 'trial.days': 'days',
+      'trial.activeSub': 'Your trial ends {date}. Enjoy full access while it lasts.',
+      'trial.endedTitle': 'Your free trial has ended', 'trial.endedSub': 'You can still view everything you saved. Upgrade to add and change information again.',
+      'trial.ctaPlans': 'See plans', 'trial.ctaLater': 'Not now',
+      'stats.products': 'Products', 'stats.customers': 'Customers', 'stats.orders': 'Orders', 'stats.payments': 'Payments received',
+      'empty.title': 'Your shop is ready — nothing here yet',
+      'empty.body': 'As you add products and start selling on WhatsApp, your numbers will appear here.',
+      'empty.cta': 'Add your products',
+      'coming.badge': 'Coming soon',
+      'coming.body': 'We’re building this part now. Your business is saved and your trial keeps ticking — this page will light up as soon as it’s ready.',
+      'coming.back': 'Back to Home',
+      'side.trialLeft': '{days} {dayWord} of trial left', 'side.trialEnded': 'Trial ended',
+      'logout': 'Log out', 'dark': 'Dark mode', 'error.network': 'Could not connect to the server. Make sure it is running (npm start), then reload.', 'error.generic': 'Something went wrong. Please try again.'
+    },
+    fr: {
+      'nav.home': 'Accueil', 'nav.inbox': 'Messages', 'nav.products': 'Produits', 'nav.customers': 'Clients', 'nav.orders': 'Commandes', 'nav.payments': 'Paiements', 'nav.settings': 'Paramètres',
+      'loading': 'Chargement de votre tableau de bord…',
+      'blocked.eyebrow': 'Une petite étape', 'blocked.loginBtn': 'Se connecter', 'blocked.adminLink': 'Admin',
+      'blocked.loginTitle': 'Veuillez vous connecter', 'blocked.loginBody': 'Connectez-vous pour ouvrir votre tableau de bord. Pas encore de compte ? Commencez gratuitement sur la page d’accueil.',
+      'blocked.verifyTitle': 'Vérifiez votre e-mail', 'blocked.verifyBody': 'Votre tableau de bord s’ouvrira dès que votre e-mail sera vérifié. Consultez votre boîte de réception pour le lien de vérification — ou renvoyez-le ci-dessous.',
+      'blocked.resend': 'Renvoyer l’e-mail de vérification', 'blocked.resent': 'E-mail de vérification envoyé. Consultez votre boîte de réception (et vos courriers indésirables).',
+      'setup.eyebrow': 'Pour commencer', 'setup.titleA': 'Parlez-nous de votre', 'setup.titleEm': 'entreprise',
+      'setup.sub': 'Deux minutes. C’est ce que votre assistant Kynvix utilisera pour répondre aux clients, recommander des produits et encaisser les paiements. Enregistrer ceci démarre votre essai gratuit.',
+      'setup.name': 'Nom de l’entreprise', 'setup.country': 'Pays', 'setup.currency': 'Devise', 'setup.sell': 'Que vendez-vous ?',
+      'setup.sellPh': 'par ex. sacs artisanaux, cosmétiques et accessoires téléphones', 'setup.whatsapp': 'Numéro WhatsApp',
+      'setup.whatsappPh': '+234 801 234 5678', 'setup.whatsappHint': 'Incluez l’indicatif du pays pour que les clients vous joignent sur WhatsApp.',
+      'setup.submit': 'Enregistrer et démarrer l’essai gratuit', 'setup.chooseCountry': 'Choisissez votre pays…', 'setup.chooseCurrency': 'Choisissez une devise…',
+      'setup.payHelp': 'Les coordonnées de paiement sont facultatives. Vous pourrez les ajouter dans Paramètres. L’IA les envoie quand un client demande comment payer.', 'setup.bank': 'Banque (facultatif)', 'setup.accName': 'Titulaire du compte (facultatif)', 'setup.accNo': 'Numéro de compte (facultatif)',
+      'setup.saved': 'Entreprise enregistrée — votre essai gratuit de 2 jours a commencé. Bienvenue !',
+      'home.eyebrow': 'Votre boutique en un coup d’œil',
+      'greet': 'Bienvenue', 'greetSub': '{biz} · {sell}',
+      'trial.activeTitle': 'Essai gratuit — plus que {days} {dayWord}', 'trial.day': 'jour', 'trial.days': 'jours',
+      'trial.activeSub': 'Votre essai se termine le {date}. Profitez d’un accès complet pendant ce temps.',
+      'trial.endedTitle': 'Votre essai gratuit est terminé', 'trial.endedSub': 'Vous pouvez toujours consulter vos données. Passez à une formule supérieure pour ajouter et modifier des informations.',
+      'trial.ctaPlans': 'Voir les formules', 'trial.ctaLater': 'Pas maintenant',
+      'stats.products': 'Produits', 'stats.customers': 'Clients', 'stats.orders': 'Commandes', 'stats.payments': 'Paiements reçus',
+      'empty.title': 'Votre boutique est prête — rien pour l’instant',
+      'empty.body': 'Dès que vous ajouterez des produits et commencerez à vendre sur WhatsApp, vos chiffres apparaîtront ici.',
+      'empty.cta': 'Découvrir les produits',
+      'coming.badge': 'Bientôt disponible',
+      'coming.body': 'Nous construisons cette partie maintenant. Votre entreprise est enregistrée et votre essai continue — cette page s’activera dès qu’elle sera prête.',
+      'coming.back': 'Retour à l’accueil',
+      'side.trialLeft': '{days} {dayWord} d’essai restant', 'side.trialEnded': 'Essai terminé',
+      'logout': 'Se déconnecter', 'dark': 'Mode sombre', 'error.network': 'Impossible de joindre le serveur. Vérifiez qu’il est démarré (npm start), puis rechargez la page.', 'error.generic': 'Une erreur est survenue. Veuillez réessayer.'
+    }
+  };
+
+  function detectLang() {
+    var saved = null;
+    try { saved = localStorage.getItem('waa.lang'); } catch (e) { /* ignore */ }
+    if (saved && TEXT[saved]) return saved;
+    var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
+    for (var i = 0; i < list.length; i++) {
+      var code = String(list[i] || '').toLowerCase().split(/[-_]/)[0];
+      if (TEXT[code]) return code;
+    }
+    return 'en';
+  }
+  var lang = detectLang();
+  function t(key, vars) {
+    var s = (TEXT[lang] && TEXT[lang][key]) || TEXT.en[key] || key;
+    return s.replace(/\{(\w+)\}/g, function (m, k) { return vars && vars[k] !== undefined ? vars[k] : m; });
+  }
+  function dayWord(n) { return t(n === 1 ? 'trial.day' : 'trial.days'); }
+
+  var els = {
+    errorBox: document.getElementById('errorBox'),
+    noticeBox: document.getElementById('noticeBox'),
+    loading: document.getElementById('loadingView'),
+    blocked: document.getElementById('blockedView'),
+    blockedTitle: document.getElementById('blockedTitle'),
+    blockedBody: document.getElementById('blockedBody'),
+    resendBtn: document.getElementById('resendBtn'),
+    setup: document.getElementById('setupView'),
+    setupForm: document.getElementById('setupForm'),
+    setupSubmit: document.getElementById('setupSubmit'),
+    dash: document.getElementById('dashView'),
+    home: document.getElementById('homeView'),
+    coming: document.getElementById('comingView'),
+    comingTitle: document.getElementById('comingTitle'),
+    pageTitle: document.getElementById('pageTitle'),
+    greetTitle: document.getElementById('greetTitle'),
+    greetSub: document.getElementById('greetSub'),
+    trialBanner: document.getElementById('trialBanner'),
+    trialTitle: document.getElementById('trialTitle'),
+    trialSub: document.getElementById('trialSub'),
+    trialFill: document.getElementById('trialFill'),
+    trialCta: document.getElementById('trialCta'),
+    statProducts: document.getElementById('statProducts'),
+    statCustomers: document.getElementById('statCustomers'),
+    statOrders: document.getElementById('statOrders'),
+    statPayments: document.getElementById('statPayments'),
+    emptyState: document.getElementById('emptyState'),
+    sideFoot: document.getElementById('sideFoot'),
+    sideBiz: document.getElementById('sideBiz'),
+    sideTrial: document.getElementById('sideTrial'),
+    adminLink: document.getElementById('adminLink'),
+    logoutBtn: document.getElementById('logoutBtn'),
+    themeBtn: document.getElementById('themeBtn'),
+    langSelect: document.getElementById('langSelect'),
+    countrySelect: document.getElementById('bizCountry'),
+    currencySelect: document.getElementById('bizCurrency'),
+  };
+
+  var csrfToken = null;
+  var data = null;
+  var currentMenu = 'home';
+
+  function showError(message, fields, form) {
+    els.errorBox.textContent = message || t('error.generic');
+    els.errorBox.hidden = false;
+    if (fields) {
+      Object.keys(fields).forEach(function (name) {
+        var input = (form || document).querySelector('[name="' + name + '"]');
+        if (!input) return;
+        input.setAttribute('aria-invalid', 'true');
+        var wrapEl = input.closest('.auth-field');
+        if (wrapEl) {
+          wrapEl.classList.add('has-error');
+          var errEl = wrapEl.querySelector('.field-error');
+          if (errEl) errEl.textContent = fields[name];
+        }
+      });
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function showNotice(message) { els.noticeBox.textContent = message; els.noticeBox.hidden = false; }
+  function hideBoxes() { els.errorBox.hidden = true; els.noticeBox.hidden = true; }
+  function clearFieldErrors(form) {
+    (form || document).querySelectorAll('.auth-field.has-error').forEach(function (f) { f.classList.remove('has-error'); });
+    (form || document).querySelectorAll('[aria-invalid="true"]').forEach(function (i) { i.removeAttribute('aria-invalid'); });
+    (form || document).querySelectorAll('.field-error').forEach(function (e) { e.textContent = ''; });
+  }
+
+  function fillCountries(selected) {
+    var codes = 'AD AE AF AG AL AM AO AR AT AU AZ BA BB BD BE BF BG BH BI BJ BN BO BR BS BT BW BY BZ CA CD CF CG CH CI CL CM CN CO CR CU CV CY CZ DE DJ DK DM DO DZ EC EE EG ER ES ET FI FJ FM FR GA GB GD GE GH GM GN GQ GR GT GW GY HK HN HR HT HU ID IE IL IN IQ IR IS IT JM JO JP KE KG KH KI KM KN KP KR KW KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MG MH MK ML MM MN MO MR MT MU MV MW MX MY MZ NA NE NG NI NL NO NP NR NZ OM PA PE PG PH PK PL PR PS PT PW PY QA RO RS RU RW SA SB SC SD SE SG SI SK SL SM SN SO SR SS ST SV SY SZ TD TG TH TJ TL TM TN TO TR TT TV TW TZ UA UG US UY UZ VA VC VE VN VU WS XK YE ZA ZM ZW'.split(' ');
+    var names = null;
+    try { names = new Intl.DisplayNames([lang], { type: 'region' }); } catch (e) { names = null; }
+    els.countrySelect.innerHTML = '';
+    var ph = document.createElement('option'); ph.value = ''; ph.textContent = t('setup.chooseCountry');
+    els.countrySelect.appendChild(ph);
+    var opts = codes.filter(function (c) { return /^[A-Z]{2}$/.test(c); }).map(function (code) {
+      var label = names ? names.of(code) : code;
+      return { code: code, label: label && label !== code ? label + ' (' + code + ')' : code };
+    }).sort(function (a, b) { return a.label.localeCompare(b.label); });
+    opts.forEach(function (o) {
+      var opt = document.createElement('option'); opt.value = o.code; opt.textContent = o.label;
+      els.countrySelect.appendChild(opt);
+    });
+    var wanted = selected || els.countrySelect.value;
+    if (wanted) els.countrySelect.value = wanted;
+  }
+
+  function currencyForCountry(code) {
+    var map = {US:'USD',EC:'USD',SV:'USD',PA:'USD',PR:'USD',ZW:'USD',TL:'USD',AT:'EUR',BE:'EUR',HR:'EUR',CY:'EUR',EE:'EUR',FI:'EUR',FR:'EUR',DE:'EUR',GR:'EUR',IE:'EUR',IT:'EUR',LV:'EUR',LT:'EUR',LU:'EUR',MT:'EUR',NL:'EUR',PT:'EUR',SK:'EUR',SI:'EUR',ES:'EUR',AD:'EUR',MC:'EUR',ME:'EUR',XK:'EUR',GB:'GBP',NG:'NGN',GH:'GHS',KE:'KES',ZA:'ZAR',EG:'EGP',MA:'MAD',TZ:'TZS',UG:'UGX',RW:'RWF',ET:'ETB',CM:'XAF',GA:'XAF',TD:'XAF',CF:'XAF',CG:'XAF',GQ:'XAF',SN:'XOF',CI:'XOF',BJ:'XOF',TG:'XOF',ML:'XOF',BF:'XOF',NE:'XOF',GW:'XOF',ZM:'ZMW',MW:'MWK',MZ:'MZN',AO:'AOA',BW:'BWP',NA:'NAD',MU:'MUR',SC:'SCR',GM:'GMD',SL:'SLE',LR:'LRD',GN:'GNF',CV:'CVE',CD:'CDF',SD:'SDG',SS:'SSP',SO:'SOS',DJ:'DJF',ER:'ERN',BI:'BIF',MG:'MGA',LS:'LSL',SZ:'SZL',DZ:'DZD',TN:'TND',LY:'LYD',MR:'MRU',CH:'CHF',LI:'CHF',SE:'SEK',NO:'NOK',DK:'DKK',IS:'ISK',PL:'PLN',CZ:'CZK',HU:'HUF',RO:'RON',BG:'BGN',RS:'RSD',AL:'ALL',MK:'MKD',BA:'BAM',MD:'MDL',UA:'UAH',BY:'BYN',RU:'RUB',TR:'TRY',GE:'GEL',AM:'AMD',AZ:'AZN',CA:'CAD',MX:'MXN',BR:'BRL',AR:'ARS',CO:'COP',CL:'CLP',PE:'PEN',UY:'UYU',PY:'PYG',BO:'BOB',VE:'VES',GT:'GTQ',HN:'HNL',NI:'NIO',CR:'CRC',DO:'DOP',JM:'JMD',TT:'TTD',BB:'BBD',BS:'BSD',BZ:'BZD',GY:'GYD',SR:'SRD',HT:'HTG',CU:'CUP',AG:'XCD',DM:'XCD',GD:'XCD',KN:'XCD',LC:'XCD',VC:'XCD',CN:'CNY',JP:'JPY',KR:'KRW',IN:'INR',PK:'PKR',BD:'BDT',LK:'LKR',NP:'NPR',AF:'AFN',IR:'IRR',IQ:'IQD',IL:'ILS',JO:'JOD',LB:'LBP',SY:'SYP',YE:'YER',SA:'SAR',AE:'AED',QA:'QAR',KW:'KWD',BH:'BHD',OM:'OMR',KZ:'KZT',UZ:'UZS',KG:'KGS',TJ:'TJS',TM:'TMT',MN:'MNT',ID:'IDR',MY:'MYR',PH:'PHP',SG:'SGD',TH:'THB',VN:'VND',MM:'MMK',KH:'KHR',LA:'LAK',BN:'BND',HK:'HKD',TW:'TWD',MO:'MOP',MV:'MVR',BT:'BTN',AU:'AUD',NZ:'NZD',FJ:'FJD',PG:'PGK',SB:'SBD',TO:'TOP',VU:'VUV',WS:'WST'};
+    return map[code] || '';
+  }
+
+  function fillCurrencies(selected) {
+    var codes = [];
+    try { codes = Intl.supportedValuesOf('currency'); } catch (e) { codes = []; }
+    if (!codes.length) codes = ['NGN','GHS','KES','ZAR','EGP','MAD','USD','EUR','GBP','CAD','AUD','AED','SAR','INR','BRL','MXN'];
+    els.currencySelect.innerHTML = '';
+    var ph = document.createElement('option'); ph.value = ''; ph.textContent = t('setup.chooseCurrency');
+    els.currencySelect.appendChild(ph);
+    codes.slice().sort().forEach(function (code) {
+      var opt = document.createElement('option'); opt.value = code; opt.textContent = code;
+      els.currencySelect.appendChild(opt);
+    });
+    var wanted = selected || els.currencySelect.value;
+    if (wanted) els.currencySelect.value = wanted;
+  }
+
+  function applyLanguage() {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = 'ltr';
+    document.title = 'Kynvix — ' + t('nav.home');
+    els.langSelect.value = lang;
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = t(el.getAttribute('data-i18n')); });
+    document.querySelectorAll('[data-i18n-ph]').forEach(function (el) { el.placeholder = t(el.getAttribute('data-i18n-ph')); });
+    els.logoutBtn.textContent = t('logout');
+    els.themeBtn.setAttribute('aria-label', t('dark'));
+    els.resendBtn.textContent = t('blocked.resend');
+    els.adminLink.textContent = t('blocked.adminLink');
+    var countryNow = els.countrySelect.value;
+    var currencyNow = els.currencySelect.value;
+    fillCountries(countryNow);
+    fillCurrencies(currencyNow);
+    if (data) renderDynamic();
+    setMenu(currentMenu, true);
+  }
+
+  function fmtMoney(cents, currency) {
+    var value = (Number(cents) || 0) / 100;
+    try {
+      return new Intl.NumberFormat(lang, { style: 'currency', currency: currency || 'USD', maximumFractionDigits: value >= 100 ? 0 : 2 }).format(value);
+    } catch (e) {
+      return value.toFixed(2) + ' ' + (currency || '');
+    }
+  }
+  function fmtDate(iso) {
+    try { return new Date(iso).toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-US', { day: 'numeric', month: 'short', year: 'numeric' }); }
+    catch (e) { return iso; }
+  }
+
+  function renderDynamic() {
+    if (!data) return;
+    var user = data.user || {};
+    var biz = data.business;
+    els.adminLink.hidden = !user.isAdmin;
+    if (biz) {
+      els.sideFoot.hidden = false;
+      els.sideBiz.textContent = biz.businessName;
+      els.sideTrial.textContent = data.trial.status === 'active'
+        ? t('side.trialLeft', { days: data.trial.daysLeft, dayWord: dayWord(data.trial.daysLeft) })
+        : data.trial.status === 'owner' ? (document.documentElement.lang === 'fr' ? 'Compte propriétaire' : 'Owner account') : t('side.trialEnded');
+      els.greetTitle.textContent = (biz.businessName || t('greet'));
+      els.greetSub.textContent = t('greetSub', { biz: biz.businessName, sell: biz.whatTheySell });
+    } else {
+      els.sideFoot.hidden = true;
+    }
+    var ended = data.trial && data.trial.status === 'ended';
+    els.trialBanner.hidden = Boolean(data.trial && data.trial.status === 'owner');
+    els.trialBanner.classList.toggle('ended', ended);
+    if (biz && data.trial.status === 'active') {
+      els.trialTitle.textContent = t('trial.activeTitle', { days: data.trial.daysLeft, dayWord: dayWord(data.trial.daysLeft) });
+      els.trialSub.textContent = t('trial.activeSub', { date: fmtDate(data.trial.endsAt) });
+      els.trialCta.textContent = t('trial.ctaPlans');
+      var started = new Date(data.trial.startedAt).getTime();
+      var ends = new Date(data.trial.endsAt).getTime();
+      var pct = Math.min(100, Math.max(4, ((Date.now() - started) / Math.max(1, ends - started)) * 100));
+      els.trialFill.style.width = pct + '%';
+    } else if (biz && ended) {
+      els.trialTitle.textContent = t('trial.endedTitle');
+      els.trialSub.textContent = t('trial.endedSub');
+      els.trialCta.textContent = t('trial.ctaPlans');
+      els.trialFill.style.width = '100%';
+    }
+    var s = data.stats || {};
+    els.statProducts.textContent = String(s.products || 0);
+    els.statCustomers.textContent = String(s.customers || 0);
+    els.statOrders.textContent = String(s.orders || 0);
+    els.statPayments.textContent = fmtMoney(s.paymentsReceivedCents || 0, biz ? biz.currency : 'USD');
+    var total = (s.products || 0) + (s.customers || 0) + (s.orders || 0) + (s.payments || 0);
+    els.emptyState.hidden = total !== 0;
+  }
+
+  function setMenu(view, keep) {
+    currentMenu = view;
+    document.querySelectorAll('.nav-btn').forEach(function (btn) {
+      if (btn.getAttribute('data-view') === view) btn.setAttribute('aria-current', 'page');
+      else btn.removeAttribute('aria-current');
+    });
+    var isHome = view === 'home';
+    if (els.home) els.home.hidden = !isHome;
+    if (els.coming) els.coming.hidden = isHome || ['inbox', 'products', 'customers', 'orders', 'payments', 'settings'].indexOf(view) > -1;
+    document.dispatchEvent(new CustomEvent('kx:view', { detail: view }));
+    if (!isHome) els.comingTitle.textContent = t('nav.' + view);
+    els.pageTitle.textContent = data && data.setupRequired ? t('setup.titleA') + ' ' + t('setup.titleEm') : t('nav.' + view);
+    if (!keep && els.dash && !els.dash.hidden) {
+      els.dash.classList.remove('view'); void els.dash.offsetWidth; els.dash.classList.add('view');
+    }
+  }
+
+  function showBlocked(kind) {
+    els.loading.hidden = true;
+    els.setup.hidden = true;
+    els.dash.hidden = true;
+    els.blocked.hidden = false;
+    els.logoutBtn.hidden = kind === 'login';
+    els.resendBtn.hidden = kind !== 'verify';
+    if (kind === 'verify') {
+      els.blockedTitle.textContent = t('blocked.verifyTitle');
+      els.blockedBody.textContent = t('blocked.verifyBody');
+    } else {
+      els.blockedTitle.textContent = t('blocked.loginTitle');
+      els.blockedBody.textContent = t('blocked.loginBody');
+    }
+    setMenu('home', true);
+  }
+
+  function showSetup() {
+    els.loading.hidden = true;
+    els.blocked.hidden = true;
+    els.dash.hidden = true;
+    els.setup.hidden = false;
+    els.logoutBtn.hidden = false;
+    fillCountries(data && data.user ? data.user.country : '');
+    fillCurrencies(currencyForCountry(data && data.user ? data.user.country : ''));
+    setMenu('home', true);
+    var first = document.getElementById('bizName');
+    if (first) setTimeout(function () { first.focus(); }, 30);
+  }
+
+  function showDashboard() {
+    els.loading.hidden = true;
+    els.blocked.hidden = true;
+    els.setup.hidden = true;
+    els.dash.hidden = false;
+    els.logoutBtn.hidden = false;
+    renderDynamic();
+    setMenu(currentMenu || 'home', true);
+  }
+
+  async function ensureCsrf() {
+    var res = await fetch('/api/csrf', { credentials: 'same-origin' });
+    var d = await res.json().catch(function () { return {}; });
+    if (d.csrfToken) csrfToken = d.csrfToken;
+    return csrfToken;
+  }
+
+  async function postJson(path, body) {
+    var token = await ensureCsrf();
+    var res = await fetch(path, {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json', 'x-csrf-token': token || '' },
+      body: JSON.stringify(body || {}),
+    });
+    var d = await res.json().catch(function () { return {}; });
+    if (d.csrfToken) csrfToken = d.csrfToken;
+    return { res: res, data: d };
+  }
+
+  async function load() {
+    hideBoxes();
+    try {
+      var res = await fetch('/api/dashboard/home', { credentials: 'same-origin' });
+      var payload = await res.json().catch(function () { return {}; });
+      if (res.status === 401) { showBlocked('login'); return; }
+      if (res.status === 403 && payload.code === 'email_not_verified') { showBlocked('verify'); return; }
+      if (!res.ok) { showError(payload.error || t('error.generic')); els.loading.hidden = true; return; }
+      data = payload;
+      if (data.setupRequired) showSetup();
+      else showDashboard();
+    } catch (err) {
+      els.loading.hidden = true;
+      showError(t('error.network'));
+    }
+  }
+
+  els.setupForm.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    clearFieldErrors(els.setupForm); hideBoxes();
+    var submitBtn = els.setupSubmit;
+    var original = submitBtn.textContent;
+    submitBtn.disabled = true;
+    els.setupForm.setAttribute('aria-busy', 'true');
+    submitBtn.textContent = t('loading');
+    try {
+      var body = {};
+      Array.prototype.forEach.call(els.setupForm.elements, function (el) { if (el.name) body[el.name] = el.value.trim(); });
+      var result = await postJson('/api/business', body);
+      if (!result.res.ok) {
+        showError(result.data.error || t('error.generic'), result.data.fields, els.setupForm);
+        return;
+      }
+      await load();
+      showNotice(t('setup.saved'));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (err) {
+      showError(t('error.network'));
+    } finally {
+      submitBtn.disabled = false;
+      els.setupForm.setAttribute('aria-busy', 'false');
+      submitBtn.textContent = original;
+    }
+  });
+
+  els.resendBtn.addEventListener('click', async function () {
+    hideBoxes();
+    var btn = els.resendBtn;
+    btn.disabled = true;
+    try {
+      var result = await postJson('/api/auth/resend-verification', {});
+      if (!result.res.ok) { showError(result.data.error || t('error.generic')); return; }
+      showNotice(result.data.message === 'Your email is already verified.'
+        ? t('blocked.verifyBody')
+        : t('blocked.resent'));
+      if (result.data.message === 'Your email is already verified.') {
+        setTimeout(function () { load(); }, 600);
+      }
+    } catch (err) {
+      showError(t('error.network'));
+    } finally { btn.disabled = false; }
+  });
+
+  els.logoutBtn.addEventListener('click', async function () {
+    els.logoutBtn.disabled = true;
+    try { await postJson('/api/auth/logout', {}); } catch (err) { /* redirect anyway */ }
+    window.location.href = '/';
+  });
+
+  document.querySelectorAll('.nav-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (data && data.setupRequired) { showSetup(); return; }
+      if (!data) return;
+      setMenu(btn.getAttribute('data-view'));
+    });
+  });
+  document.querySelectorAll('[data-view-link]').forEach(function (btn) {
+    btn.addEventListener('click', function () { setMenu(btn.getAttribute('data-view-link')); });
+  });
+  els.countrySelect.addEventListener('change', function () {
+    if (!els.currencySelect.value) fillCurrencies(currencyForCountry(els.countrySelect.value));
+  });
+
+  els.themeBtn.addEventListener('click', function () {
+    var html = document.documentElement;
+    html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('kx.theme', html.dataset.theme); } catch (e) { /* ignore */ }
+    syncTheme();
+  });
+  function syncTheme() {
+    els.themeBtn.setAttribute('aria-pressed', String(document.documentElement.dataset.theme === 'dark'));
+  }
+
+  els.langSelect.addEventListener('change', function () {
+    lang = TEXT[els.langSelect.value] ? els.langSelect.value : 'en';
+    try { localStorage.setItem('waa.lang', lang); } catch (e) { /* ignore */ }
+    applyLanguage();
+  });
+
+  document.addEventListener('kx:refresh', function () { load(); });
+  syncTheme();
+  applyLanguage();
+  load();
+})();
+</script>
+</body>
+</html>
